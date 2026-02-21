@@ -1,0 +1,43 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+All tasks run via `mise`. The pre-commit hook runs `mise run check` automatically.
+
+```bash
+mise run lint        # ruff format + ruff check (pycodestyle, pyflakes, isort)
+mise run typecheck   # ty check
+mise run test        # pytest
+mise run check       # all three above (required to pass before commit)
+
+# Run a single test file or test by name
+uv run --frozen pytest tests/test_foo.py
+uv run --frozen pytest -k "test_name"
+```
+
+## Tech Stack
+
+- **Python 3.12**, managed by `mise` / `uv`
+- **Flask** with Jinja2 templating
+- **genanki** for reading/writing `.apkg` files
+- **Tailwind CSS** via CDN (no build step)
+- **Vanilla JS** for the image search fetch only
+- **syrupy** available for snapshot testing
+
+## Project Workflow Rules
+
+### Every Change is a Commit
+- Make atomic commits for each logical change
+- Write clear, descriptive commit messages
+- Use conventional commits convention
+
+### Test Coverage
+- 100% coverage is enforced — `mise run test` will fail if coverage drops below 100%
+- Add tests for every new file and feature
+
+### Code Style
+- Use ruff for formatting and linting (runs automatically via `mise run lint`)
+- Use ty for type checking
+- All functions must have type annotations
