@@ -42,3 +42,10 @@ select = ["E", "F", "I"]  # pycodestyle, pyflakes, isort
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--cov=src/anki_mnemonic --cov-report=term-missing --cov-fail-under=100"
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
