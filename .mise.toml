@@ -1,0 +1,22 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[tasks.lint]
+run = "uv run --frozen ruff check ."
+
+[tasks.typecheck]
+run = "uv run --frozen ty check ."
+
+[tasks.test]
+# run = "uv run --frozen pytest"
+# temporarily ignore exit code 5 (no tests collected) because we have no tests
+run = """
+uv run --frozen pytest
+exit_code=$?
+if [ $exit_code -eq 5 ]; then exit 0; fi
+exit $exit_code
+"""
+
+[tasks.check]
+depends = ["lint", "typecheck", "test"]
