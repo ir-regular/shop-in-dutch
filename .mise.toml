@@ -4,7 +4,10 @@ uv = "latest"
 jq = "latest"
 
 [tasks.lint]
-run = "uv run --frozen ruff check ."
+run = """
+uv run --frozen ruff format .
+uv run --frozen ruff check .
+"""
 
 [tasks.typecheck]
 run = "uv run --frozen ty check ."
