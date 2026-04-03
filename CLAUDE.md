@@ -41,3 +41,6 @@ uv run --frozen pytest -k "test_name"
 - Use ruff for formatting and linting (runs automatically via `mise run lint`)
 - Use ty for type checking
 - All functions must have type annotations
+
+### Parallel Agents
+When launching parallel agents for independent tasks, use `isolation: "worktree"` on the Task tool. This automatically creates an isolated git worktree as the agent's working directory, preventing file tool collisions with the main workspace. Without it, agents default to the main workspace cwd and will write to the wrong files.
