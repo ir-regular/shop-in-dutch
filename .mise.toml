@@ -5,18 +5,18 @@ jq = "latest"
 
 [tasks.lint]
 run = """
-uv run --frozen ruff format .
-uv run --frozen ruff check .
+uv run --frozen --offline ruff format .
+uv run --frozen --offline ruff check .
 """
 
 [tasks.typecheck]
-run = "uv run --frozen ty check ."
+run = "uv run --frozen --offline ty check ."
 
 [tasks.test]
 # run = "uv run --frozen pytest"
 # temporarily ignore exit code 5 (no tests collected) because we have no tests
 run = """
-uv run --frozen pytest
+uv run --frozen --offline pytest
 exit_code=$?
 if [ $exit_code -eq 5 ]; then exit 0; fi
 exit $exit_code
