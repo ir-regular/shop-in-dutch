@@ -1,5 +1,5 @@
 [project]
-name = "anki-mnemonic"
+name = "anki-wiktionary"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -37,12 +37,15 @@ line-length = 88
 [tool.ruff.lint]
 select = ["E", "F", "I"]  # pycodestyle, pyflakes, isort
 
+[tool.ruff.lint.isort]
+known-first-party = ["anki_wiktionary"]
+
 [tool.ty]
 # ty is still early; minimal config needed for now
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--cov=src/anki_mnemonic --cov-report=term-missing --cov-fail-under=100"
+addopts = "--cov=src/anki_wiktionary --cov-report=term-missing --cov-fail-under=100"
 
 [tool.coverage.run]
 branch = true
