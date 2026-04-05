@@ -13,17 +13,14 @@ mise run test        # pytest
 mise run check       # all three above (required to pass before commit)
 
 # Run a single test file or test by name
-uv run --frozen pytest tests/test_foo.py
-uv run --frozen pytest -k "test_name"
+uv run --frozen --offline pytest tests/test_foo.py
+uv run --frozen --offline pytest -k "test_name"
 ```
 
 ## Tech Stack
 
 - **Python 3.12**, managed by `mise` / `uv`
-- **Flask** with Jinja2 templating
-- **genanki** for reading/writing `.apkg` files
-- **Tailwind CSS** via CDN (no build step)
-- **Vanilla JS** for the image search fetch only
+- **pytest** for unit tests
 - **syrupy** available for snapshot testing
 
 ## Project Workflow Rules

@@ -19,5 +19,5 @@ ENV UV_LINK_MODE=copy
 
 COPY --chown=node:node .mise.toml pyproject.toml uv.lock* ./
 RUN mise trust && mise install
-RUN mkdir -p src/anki_mnemonic && \
+RUN mkdir -p src/shop_in_dutch && \
     mise exec -- uv sync --frozen --all-groups
