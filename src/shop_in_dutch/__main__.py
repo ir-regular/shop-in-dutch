@@ -245,7 +245,10 @@ def run_game(stdscr: curses.window) -> None:
 
 
 def main() -> None:
-    curses.wrapper(run_game)
+    try:
+        curses.wrapper(run_game)
+    except KeyboardInterrupt:
+        pass
 
 
 if __name__ == "__main__":
