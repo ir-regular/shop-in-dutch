@@ -53,28 +53,24 @@ def generate_round(
 
     shopping_list = pool[: level.items]
 
-    # Assign prices to shopping items, respecting max_total
-    shopping_prices: dict[GroceryItem, Price] = {}
-    running_total = Price(0, 0)
-    for item in shopping_list:
-        remaining = Price(
-            level.max_total.euros * 100
-            + level.max_total.cents
-            - running_total.euros * 100
-            - running_total.cents,
-            0,
-        )
-        # Cap max price at what's left
-        effective_max_euros = min(
-            level.max_price.euros,
-            remaining.euros,
-        )
-        effective_max_euros = max(effective_max_euros, level.min_price.euros)
-        price = Price(rng.randint(level.min_price.euros, effective_max_euros), 0)
-        shopping_prices[item] = price
-        running_total = running_total + price
+    # Assign prices to shopping items, respecting max_total.
+    # First give every item min_price, then randomly distribute the remaining budget.
+    n = len(shopping_list)
+    min_cents = level.min_price.euros * 100 + level.min_price.cents
+    max_cents = level.max_price.euros * 100 + level.max_price.cents
+    budget_cents = level.max_total.euros * 100 + level.max_total.cents
 
-    total_price = running_total
+    prices_cents = [min_cents] * n
+    for i in range(n):
+        headroom = budget_cents - sum(prices_cents)
+        cap = min(max_cents, prices_cents[i] + headroom)
+        prices_cents[i] = rng.randint(min_cents, cap)
+
+    shopping_prices: dict[GroceryItem, Price] = {}
+    for item, pc in zip(shopping_list, prices_cents):
+        shopping_prices[item] = Price(pc // 100, pc % 100)
+
+    total_price = sum(shopping_prices.values(), start=Price(0, 0))
 
     # Fill price list: shopping items first, then extras from pool
     extra_pool = [item for item in pool if item not in shopping_prices]

@@ -155,6 +155,17 @@ def test_generate_round_total_within_max() -> None:
     assert r.total_price <= level.max_total
 
 
+def test_generate_round_total_within_max_many_seeds() -> None:
+    for level_num in (1, 2, 3):
+        level = LEVEL_CONFIGS[level_num]
+        for seed in range(100):
+            r = generate_round(FRUIT, level, NUMBERS, random.Random(seed))
+            assert r.total_price <= level.max_total, (
+                f"level {level_num} seed {seed}: "
+                f"total {r.total_price} > max {level.max_total}"
+            )
+
+
 def test_generate_round_total_is_sum_of_shopping_list() -> None:
     rng = random.Random(42)
     level = LEVEL_CONFIGS[1]
