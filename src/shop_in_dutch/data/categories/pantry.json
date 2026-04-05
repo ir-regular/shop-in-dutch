@@ -1,0 +1,29 @@
+{
+  "category": "pantry",
+  "display_name": "Pantry",
+  "items": [
+    {"english": "salt", "english_plural": "salt", "dutch": "zout", "dutch_plural": "zout", "unit_english": "packet", "unit_english_plural": "packets", "unit_dutch": "pakje", "unit_dutch_plural": "pakjes"},
+    {"english": "pepper", "english_plural": "pepper", "dutch": "peper", "dutch_plural": "pepers", "unit_english": "packet", "unit_english_plural": "packets", "unit_dutch": "pakje", "unit_dutch_plural": "pakjes"},
+    {"english": "sugar", "english_plural": "sugar", "dutch": "suiker", "dutch_plural": "suikers", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
+    {"english": "flour", "english_plural": "flour", "dutch": "bloem", "dutch_plural": "bloem", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
+    {"english": "olive oil", "english_plural": "olive oil", "dutch": "olijfolie", "dutch_plural": "olijfolie", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
+    {"english": "vinegar", "english_plural": "vinegar", "dutch": "azijn", "dutch_plural": "azijn", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
+    {"english": "pasta", "english_plural": "pasta", "dutch": "pasta", "dutch_plural": "pasta's", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
+    {"english": "rice", "english_plural": "rice", "dutch": "rijst", "dutch_plural": "rijst", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
+    {"english": "breadcrumbs", "english_plural": "breadcrumbs", "dutch": "paneermeel", "dutch_plural": "paneermeel", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
+    {"english": "stock cube", "english_plural": "stock cubes", "dutch": "bouillonblokje", "dutch_plural": "bouillonblokjes", "unit_english": "box", "unit_english_plural": "boxes", "unit_dutch": "doosje", "unit_dutch_plural": "doosjes"},
+    {"english": "soy sauce", "english_plural": "soy sauce", "dutch": "sojasaus", "dutch_plural": "sojasaus", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
+    {"english": "cinnamon", "english_plural": "cinnamon", "dutch": "kaneel", "dutch_plural": "kaneel", "unit_english": "packet", "unit_english_plural": "packets", "unit_dutch": "zakje", "unit_dutch_plural": "zakjes"},
+    {"english": "honey", "english_plural": "honey", "dutch": "honing", "dutch_plural": "honing", "unit_english": "jar", "unit_english_plural": "jars", "unit_dutch": "pot", "unit_dutch_plural": "potten"},
+    {"english": "basil", "english_plural": "basil", "dutch": "basilicum", "dutch_plural": "basilicum", "unit_english": "packet", "unit_english_plural": "packets", "unit_dutch": "zakje", "unit_dutch_plural": "zakjes"},
+    {"english": "thyme", "english_plural": "thyme", "dutch": "tijm", "dutch_plural": "tijm", "unit_english": "packet", "unit_english_plural": "packets", "unit_dutch": "zakje", "unit_dutch_plural": "zakjes"},
+    {"english": "rosemary", "english_plural": "rosemary", "dutch": "rozemarijn", "dutch_plural": "rozemarijn", "unit_english": "packet", "unit_english_plural": "packets", "unit_dutch": "zakje", "unit_dutch_plural": "zakjes"},
+    {"english": "oregano", "english_plural": "oregano", "dutch": "oregano", "dutch_plural": "oregano", "unit_english": "packet", "unit_english_plural": "packets", "unit_dutch": "zakje", "unit_dutch_plural": "zakjes"},
+    {"english": "protein powder", "english_plural": "protein powder", "dutch": "eiwitpoeder", "dutch_plural": "eiwitpoeder", "unit_english": "tub", "unit_english_plural": "tubs", "unit_dutch": "bus", "unit_dutch_plural": "bussen"},
+    {"english": "cocoa powder", "english_plural": "cocoa powder", "dutch": "cacaopoeder", "dutch_plural": "cacaopoeder", "unit_english": "tub", "unit_english_plural": "tubs", "unit_dutch": "bus", "unit_dutch_plural": "bussen"},
+    {"english": "jam", "english_plural": "jam", "dutch": "jam", "dutch_plural": "jams", "unit_english": "jar", "unit_english_plural": "jars", "unit_dutch": "pot", "unit_dutch_plural": "potten"},
+    {"english": "almond butter", "english_plural": "almond butter", "dutch": "amandelboter", "dutch_plural": "amandelboter", "unit_english": "jar", "unit_english_plural": "jars", "unit_dutch": "pot", "unit_dutch_plural": "potten"},
+    {"english": "peanut butter", "english_plural": "peanut butter", "dutch": "pindakaas", "dutch_plural": "pindakaas", "unit_english": "jar", "unit_english_plural": "jars", "unit_dutch": "pot", "unit_dutch_plural": "potten"},
+    {"english": "chocolate sprinkles", "english_plural": "chocolate sprinkles", "dutch": "hagelslag", "dutch_plural": "hagelslag", "unit_english": "box", "unit_english_plural": "boxes", "unit_dutch": "doos", "unit_dutch_plural": "dozen"}
+  ]
+}

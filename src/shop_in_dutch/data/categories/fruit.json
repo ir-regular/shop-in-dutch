@@ -7,11 +7,15 @@
     {"english": "orange", "english_plural": "oranges", "dutch": "sinaasappel", "dutch_plural": "sinaasappels", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "grape", "english_plural": "grapes", "dutch": "druif", "dutch_plural": "druiven", "unit_english": "bunch", "unit_english_plural": "bunches", "unit_dutch": "tros", "unit_dutch_plural": "trossen"},
     {"english": "pear", "english_plural": "pears", "dutch": "peer", "dutch_plural": "peren", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
-    {"english": "strawberry", "english_plural": "strawberries", "dutch": "aardbei", "dutch_plural": "aardbeien", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "strawberry", "english_plural": "strawberries", "dutch": "aardbei", "dutch_plural": "aardbeien", "unit_english": "punnet", "unit_english_plural": "punnets", "unit_dutch": "bakje", "unit_dutch_plural": "bakjes"},
+    {"english": "blueberry", "english_plural": "blueberries", "dutch": "bosbes", "dutch_plural": "bosbessen", "unit_english": "punnet", "unit_english_plural": "punnets", "unit_dutch": "bakje", "unit_dutch_plural": "bakjes"},
     {"english": "lemon", "english_plural": "lemons", "dutch": "citroen", "dutch_plural": "citroenen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "mango", "english_plural": "mangoes", "dutch": "mango", "dutch_plural": "mango's", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "pineapple", "english_plural": "pineapples", "dutch": "ananas", "dutch_plural": "ananassen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "watermelon", "english_plural": "watermelons", "dutch": "watermeloen", "dutch_plural": "watermeloenen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
-    {"english": "peach", "english_plural": "peaches", "dutch": "perzik", "dutch_plural": "perziken", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null}
+    {"english": "peach", "english_plural": "peaches", "dutch": "perzik", "dutch_plural": "perziken", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "papaya", "english_plural": "papayas", "dutch": "papaja", "dutch_plural": "papaja's", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "avocado", "english_plural": "avocados", "dutch": "avocado", "dutch_plural": "avocado's", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "plum", "english_plural": "plums", "dutch": "pruim", "dutch_plural": "pruimen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null}
   ]
 }

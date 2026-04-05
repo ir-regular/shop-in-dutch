@@ -10,8 +10,8 @@
     {"english": "sunscreen", "english_plural": "sunscreen", "dutch": "zonnebrand", "dutch_plural": "zonnebrand", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
     {"english": "comb", "english_plural": "combs", "dutch": "kam", "dutch_plural": "kammen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "razor", "english_plural": "razors", "dutch": "scheermesje", "dutch_plural": "scheermesjes", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
-    {"english": "lotion", "english_plural": "lotion", "dutch": "lotion", "dutch_plural": "lotion", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
     {"english": "perfume", "english_plural": "perfume", "dutch": "parfum", "dutch_plural": "parfum", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
-    {"english": "conditioner", "english_plural": "conditioner", "dutch": "conditioner", "dutch_plural": "conditioner", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"}
+    {"english": "toilet paper", "english_plural": "toilet paper", "dutch": "toiletpapier", "dutch_plural": "toiletpapier", "unit_english": "roll", "unit_english_plural": "rolls", "unit_dutch": "rol", "unit_dutch_plural": "rollen"},
+    {"english": "plaster", "english_plural": "plasters", "dutch": "pleister", "dutch_plural": "pleisters", "unit_english": "", "unit_english_plural": "", "unit_dutch": "", "unit_dutch_plural": ""}
   ]
 }

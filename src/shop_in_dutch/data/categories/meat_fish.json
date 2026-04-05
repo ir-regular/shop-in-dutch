@@ -12,6 +12,7 @@
     {"english": "ham", "english_plural": "ham", "dutch": "ham", "dutch_plural": "ham", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "tuna", "english_plural": "tuna", "dutch": "tonijn", "dutch_plural": "tonijn", "unit_english": "tin", "unit_english_plural": "tins", "unit_dutch": "blik", "unit_dutch_plural": "blikken"},
     {"english": "mince", "english_plural": "mince", "dutch": "gehakt", "dutch_plural": "gehakt", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
-    {"english": "cod", "english_plural": "cod", "dutch": "kabeljauw", "dutch_plural": "kabeljauw", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null}
+    {"english": "cod", "english_plural": "cod", "dutch": "kabeljauw", "dutch_plural": "kabeljauw", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "tofu", "english_plural": "tofu", "dutch": "tofu", "dutch_plural": "tofu", "unit_english": "block", "unit_english_plural": "blocks", "unit_dutch": "pakje", "unit_dutch_plural": "pakjes"}
   ]
 }

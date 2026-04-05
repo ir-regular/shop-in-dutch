@@ -12,6 +12,13 @@
     {"english": "pepper", "english_plural": "peppers", "dutch": "paprika", "dutch_plural": "paprika's", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "spinach", "english_plural": "spinach", "dutch": "spinazie", "dutch_plural": "spinazie", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
     {"english": "mushroom", "english_plural": "mushrooms", "dutch": "champignon", "dutch_plural": "champignons", "unit_english": "box", "unit_english_plural": "boxes", "unit_dutch": "doos", "unit_dutch_plural": "dozen"},
-    {"english": "garlic", "english_plural": "garlic", "dutch": "knoflook", "dutch_plural": "knoflook", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null}
+    {"english": "garlic", "english_plural": "garlic", "dutch": "knoflook", "dutch_plural": "knoflook", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "courgette", "english_plural": "courgettes", "dutch": "courgette", "dutch_plural": "courgettes", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "cauliflower", "english_plural": "cauliflowers", "dutch": "bloemkool", "dutch_plural": "bloemkolen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "sweet potato", "english_plural": "sweet potatoes", "dutch": "zoete aardappel", "dutch_plural": "zoete aardappels", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
+    {"english": "leek", "english_plural": "leeks", "dutch": "prei", "dutch_plural": "preien", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "Brussels sprout", "english_plural": "Brussels sprouts", "dutch": "spruitje", "dutch_plural": "spruitjes", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zakje", "unit_dutch_plural": "zakjes"},
+    {"english": "bean", "english_plural": "beans", "dutch": "boon", "dutch_plural": "bonen", "unit_english": "tin", "unit_english_plural": "tins", "unit_dutch": "blikje", "unit_dutch_plural": "blikjes"},
+    {"english": "corn cob", "english_plural": "corn cobs", "dutch": "maïskolf", "dutch_plural": "maïskolven", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null}
   ]
 }

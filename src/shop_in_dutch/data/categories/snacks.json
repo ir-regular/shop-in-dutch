@@ -1,0 +1,16 @@
+{
+  "category": "snacks",
+  "display_name": "Snacks",
+  "items": [
+    {"english": "crisps", "english_plural": "crisps", "dutch": "chips", "dutch_plural": "chips", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
+    {"english": "chocolate", "english_plural": "chocolates", "dutch": "chocolade", "dutch_plural": "chocolade", "unit_english": "bar", "unit_english_plural": "bars", "unit_dutch": "reep", "unit_dutch_plural": "repen"},
+    {"english": "sweets", "english_plural": "sweets", "dutch": "snoep", "dutch_plural": "snoep", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
+    {"english": "nuts", "english_plural": "nuts", "dutch": "noten", "dutch_plural": "noten", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
+    {"english": "popcorn", "english_plural": "popcorn", "dutch": "popcorn", "dutch_plural": "popcorn", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
+    {"english": "salty liquorice", "english_plural": "salty liquorice", "dutch": "zoute drop", "dutch_plural": "zoute drop", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
+    {"english": "rice cake", "english_plural": "rice cakes", "dutch": "rijstwafel", "dutch_plural": "rijstwafels", "unit_english": "pack", "unit_english_plural": "packs", "unit_dutch": "pak", "unit_dutch_plural": "pakken"},
+    {"english": "crackers", "english_plural": "crackers", "dutch": "crackers", "dutch_plural": "crackers", "unit_english": "pack", "unit_english_plural": "packs", "unit_dutch": "pak", "unit_dutch_plural": "pakken"},
+    {"english": "syrup waffle", "english_plural": "syrup waffles", "dutch": "stroopwafel", "dutch_plural": "stroopwafels", "unit_english": "pack", "unit_english_plural": "packs", "unit_dutch": "pak", "unit_dutch_plural": "pakken"},
+    {"english": "chewing gum", "english_plural": "chewing gum", "dutch": "kauwgom", "dutch_plural": "kauwgom", "unit_english": "pack", "unit_english_plural": "packs", "unit_dutch": "pakje", "unit_dutch_plural": "pakjes"}
+  ]
+}

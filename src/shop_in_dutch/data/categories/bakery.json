@@ -9,9 +9,8 @@
     {"english": "baguette", "english_plural": "baguettes", "dutch": "stokbrood", "dutch_plural": "stokbroden", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "pancake", "english_plural": "pancakes", "dutch": "pannenkoek", "dutch_plural": "pannenkoeken", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "waffle", "english_plural": "waffles", "dutch": "wafel", "dutch_plural": "wafels", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
-    {"english": "rusk", "english_plural": "rusks", "dutch": "beschuit", "dutch_plural": "beschuiten", "unit_english": "pack", "unit_english_plural": "packs", "unit_dutch": "pak", "unit_dutch_plural": "pakken"},
     {"english": "cake", "english_plural": "cakes", "dutch": "taart", "dutch_plural": "taarten", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "muffin", "english_plural": "muffins", "dutch": "muffin", "dutch_plural": "muffins", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
-    {"english": "pie", "english_plural": "pies", "dutch": "vlaai", "dutch_plural": "vlaaien", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null}
+    {"english": "sandwich", "english_plural": "sandwiches", "dutch": "boterham", "dutch_plural": "boterhammen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null}
   ]
 }
