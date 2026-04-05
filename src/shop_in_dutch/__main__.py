@@ -183,9 +183,9 @@ def run_game(stdscr: curses.window) -> None:
 
         euros_correct = check_euros(buf, total.euros, numbers)
         if euros_correct:
-            feedback = "Correct!"
+            feedback = f'Correct! "{total.euros}" is "{numbers[total.euros]}"'
         else:
-            feedback = f'Wrong — it\'s "{numbers[total.euros]}"'
+            feedback = f'Wrong — "{total.euros}" is "{numbers[total.euros]}"'
 
         # Cents part (only if total has cents)
         if total.cents > 0:
@@ -211,9 +211,9 @@ def run_game(stdscr: curses.window) -> None:
 
             cents_correct = check_cents(buf, total.cents, numbers)
             if cents_correct:
-                feedback = "Correct!"
+                feedback = f'Correct! "{total.cents}" is "{numbers[total.cents]}"'
             else:
-                feedback = f'Wrong — it\'s "{numbers[total.cents]}"'
+                feedback = f'Wrong — "{total.cents}" is "{numbers[total.cents]}"'
 
         round_.phase = Phase.FEEDBACK
 
