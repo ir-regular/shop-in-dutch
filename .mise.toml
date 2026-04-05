@@ -22,5 +22,8 @@ if [ $exit_code -eq 5 ]; then exit 0; fi
 exit $exit_code
 """
 
+[tasks.game]
+run = "uv run --frozen --offline python -m shop_in_dutch"
+
 [tasks.check]
 depends = ["lint", "typecheck", "test"]
