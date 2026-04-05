@@ -182,7 +182,10 @@ def run_game(stdscr: curses.window) -> None:
                 buf += chr(key)
 
         euros_correct = check_euros(buf, total.euros, numbers)
+        state.total_attempts += 1
         if euros_correct:
+            state.correct_at_level += 1
+            state.total_correct += 1
             feedback = f'Correct! "{total.euros}" is "{numbers[total.euros]}"'
         else:
             feedback = f'Wrong — "{total.euros}" is "{numbers[total.euros]}"'
@@ -210,7 +213,10 @@ def run_game(stdscr: curses.window) -> None:
                     buf += chr(key)
 
             cents_correct = check_cents(buf, total.cents, numbers)
+            state.total_attempts += 1
             if cents_correct:
+                state.correct_at_level += 1
+                state.total_correct += 1
                 feedback = f'Correct! "{total.cents}" is "{numbers[total.cents]}"'
             else:
                 feedback = f'Wrong — "{total.cents}" is "{numbers[total.cents]}"'
