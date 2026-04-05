@@ -18,6 +18,16 @@ def check_total(given: str, total: Price, numbers: dict[int, str]) -> bool:
     return normalise(given) == normalise(expected)
 
 
+def check_euros(given: str, euros: int, numbers: dict[int, str]) -> bool:
+    """Check just the euro part (e.g. 'zes' for 6)."""
+    return normalise(given) == normalise(numbers[euros])
+
+
+def check_cents(given: str, cents: int, numbers: dict[int, str]) -> bool:
+    """Check just the cents part (e.g. 'vijftig' for 50)."""
+    return normalise(given) == normalise(numbers[cents])
+
+
 def _pick_price(level: LevelConfig, rng: random.Random) -> Price:
     """Pick a random whole-euro price within level bounds."""
     min_euros = level.min_price.euros

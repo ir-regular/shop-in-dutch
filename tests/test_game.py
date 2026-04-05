@@ -1,7 +1,14 @@
 import random
 
 from shop_in_dutch.config import LEVEL_CONFIGS, PRICE_LIST_SIZE
-from shop_in_dutch.game import check_answer, check_total, generate_round, record_answer
+from shop_in_dutch.game import (
+    check_answer,
+    check_cents,
+    check_euros,
+    check_total,
+    generate_round,
+    record_answer,
+)
 from shop_in_dutch.state import GameState, GroceryItem, Phase, Price
 
 
@@ -78,6 +85,32 @@ def test_check_total_case_insensitive() -> None:
 
 def test_check_total_with_cents() -> None:
     assert check_total("drie euro vijftig", Price(3, 50), NUMBERS) is True
+
+
+# --- check_euros ---
+
+
+def test_check_euros_correct() -> None:
+    assert check_euros("drie", 3, NUMBERS) is True
+
+
+def test_check_euros_incorrect() -> None:
+    assert check_euros("twee", 3, NUMBERS) is False
+
+
+def test_check_euros_case_insensitive() -> None:
+    assert check_euros("Drie", 3, NUMBERS) is True
+
+
+# --- check_cents ---
+
+
+def test_check_cents_correct() -> None:
+    assert check_cents("vijftig", 50, NUMBERS) is True
+
+
+def test_check_cents_incorrect() -> None:
+    assert check_cents("drie", 50, NUMBERS) is False
 
 
 # --- generate_round ---

@@ -10,7 +10,7 @@ from shop_in_dutch.data import (
     load_display_names,
     load_numbers,
 )
-from shop_in_dutch.game import check_total, generate_round, record_answer
+from shop_in_dutch.game import check_cents, check_euros, generate_round, record_answer
 from shop_in_dutch.screen import CursesScreen, Screen
 from shop_in_dutch.state import GameState, Phase, Price
 from shop_in_dutch.ui import (
@@ -158,8 +158,9 @@ def run_game(stdscr: curses.window) -> None:
                 feedback = f'Wrong — it\'s "{item.dutch}"'
 
         round_.phase = Phase.TOTAL
+        total = round_.total_price
 
-        # Total price phase
+        # Euro part
         buf = ""
         while True:
             _draw_game(
@@ -167,7 +168,7 @@ def run_game(stdscr: curses.window) -> None:
                 screen,
                 state,
                 len(round_.shopping_list),
-                "Total price in Dutch",
+                "Total in Dutch (euros)",
                 buf,
                 False,
                 feedback,
@@ -180,12 +181,39 @@ def run_game(stdscr: curses.window) -> None:
             elif 32 <= key <= 126:
                 buf += chr(key)
 
-        total_correct = check_total(buf, round_.total_price, numbers)
-        if total_correct:
+        euros_correct = check_euros(buf, total.euros, numbers)
+        if euros_correct:
             feedback = "Correct!"
         else:
-            expected = format_price_dutch(round_.total_price, numbers)
-            feedback = f'Wrong — it\'s "{expected}"'
+            feedback = f'Wrong — it\'s "{numbers[total.euros]}"'
+
+        # Cents part (only if total has cents)
+        if total.cents > 0:
+            buf = ""
+            while True:
+                _draw_game(
+                    stdscr,
+                    screen,
+                    state,
+                    len(round_.shopping_list),
+                    "Total in Dutch (cents)",
+                    buf,
+                    False,
+                    feedback,
+                )
+                key = stdscr.getch()
+                if key in (curses.KEY_ENTER, 10, 13):
+                    break
+                elif key in (curses.KEY_BACKSPACE, 127, 8):
+                    buf = buf[:-1]
+                elif 32 <= key <= 126:
+                    buf += chr(key)
+
+            cents_correct = check_cents(buf, total.cents, numbers)
+            if cents_correct:
+                feedback = "Correct!"
+            else:
+                feedback = f'Wrong — it\'s "{numbers[total.cents]}"'
 
         round_.phase = Phase.FEEDBACK
 
