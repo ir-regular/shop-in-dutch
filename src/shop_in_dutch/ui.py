@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from shop_in_dutch.config import LevelConfig
+from shop_in_dutch.config import PRICE_LIST_SIZE, LevelConfig
 from shop_in_dutch.screen import Screen
 from shop_in_dutch.state import GameState, Phase, Price, Round
 
@@ -8,11 +8,28 @@ from shop_in_dutch.state import GameState, Phase, Price, Round
 _LEFT_COL = 0
 _RIGHT_COL = 42
 _PANEL_WIDTH = 38
-_PANEL_INNER = 36  # inner content width
+_INNER = _PANEL_WIDTH - 4  # usable chars between "│ " and " │"
 
 
 def _format_euro(price: Price) -> str:
     return f"€{price.euros}.{price.cents:02d}"
+
+
+def _box_top(title: str) -> str:
+    fill = _PANEL_WIDTH - 5 - len(title)  # 5 = "┌─ " (3) + " " (1) + "┐" (1)
+    return f"┌─ {title} " + "─" * fill + "┐"
+
+
+def _box_row(content: str) -> str:
+    return f"│ {content:<{_INNER}} │"
+
+
+def _box_empty() -> str:
+    return "│" + " " * (_PANEL_WIDTH - 2) + "│"
+
+
+def _box_bottom() -> str:
+    return "└" + "─" * (_PANEL_WIDTH - 2) + "┘"
 
 
 def draw_header(screen: Screen, state: GameState) -> None:
@@ -31,7 +48,7 @@ def draw_shopping_list(
 ) -> None:
     """Draw the left panel showing shopping list items and their status."""
     row = 1
-    screen.addstr(row, _LEFT_COL, "┌─ Shopping List " + "─" * 12 + "┐")
+    screen.addstr(row, _LEFT_COL, _box_top("Shopping List"))
     row += 1
     for i, item in enumerate(round.shopping_list):
         if item.english in round.correct:
@@ -44,15 +61,14 @@ def draw_shopping_list(
             status = "[ ]"
         else:
             status = "   "
-        line = f"│ {i + 1}. {item.english:<14} {status:<14}│"
-        screen.addstr(row, _LEFT_COL, line[:_PANEL_WIDTH])
+        content = f"{i + 1}. {item.english:<14} {status}"
+        screen.addstr(row, _LEFT_COL, _box_row(content))
         row += 1
-    # Pad remaining rows
-    max_items = 7
-    for _ in range(max_items - len(round.shopping_list)):
-        screen.addstr(row, _LEFT_COL, "│" + " " * (_PANEL_WIDTH - 2) + "│")
+    # Pad remaining rows to match price list height
+    for _ in range(PRICE_LIST_SIZE - len(round.shopping_list)):
+        screen.addstr(row, _LEFT_COL, _box_empty())
         row += 1
-    screen.addstr(row, _LEFT_COL, "└" + "─" * (_PANEL_WIDTH - 2) + "┘")
+    screen.addstr(row, _LEFT_COL, _box_bottom())
 
 
 def draw_price_list(
@@ -67,7 +83,7 @@ def draw_price_list(
     On no-hint levels, shown in English unless reveal_dutch=True.
     """
     row = 1
-    screen.addstr(row, _RIGHT_COL, "┌─ Prices " + "─" * 18 + "┐")
+    screen.addstr(row, _RIGHT_COL, _box_top("Prices"))
     row += 1
     for item, price in round.price_list:
         if level.hints or reveal_dutch:
@@ -75,33 +91,36 @@ def draw_price_list(
         else:
             name = item.english
         price_str = _format_euro(price)
-        dots = "." * max(1, _PANEL_INNER - len(name) - len(price_str) - 1)
-        line = f"│ {name} {dots} {price_str} │"
-        screen.addstr(row, _RIGHT_COL, line[:_PANEL_WIDTH])
+        dots = "." * max(1, _INNER - len(name) - len(price_str) - 2)
+        content = f"{name} {dots} {price_str}"
+        screen.addstr(row, _RIGHT_COL, _box_row(content))
         row += 1
     # Pad remaining rows
-    max_rows = 7
-    for _ in range(max_rows - len(round.price_list)):
-        screen.addstr(row, _RIGHT_COL, "│" + " " * (_PANEL_WIDTH - 2) + "│")
+    for _ in range(PRICE_LIST_SIZE - len(round.price_list)):
+        screen.addstr(row, _RIGHT_COL, _box_empty())
         row += 1
-    screen.addstr(row, _RIGHT_COL, "└" + "─" * (_PANEL_WIDTH - 2) + "┘")
+    screen.addstr(row, _RIGHT_COL, _box_bottom())
+
+
+# Running total goes below both panels: header(1) + border(1) + items(PRICE_LIST_SIZE) + border(1) + gap(1)
+_TOTAL_ROW = 1 + 1 + PRICE_LIST_SIZE + 1 + 1
 
 
 def draw_running_total(screen: Screen, total: Price) -> None:
     text = f"Running total: {_format_euro(total)}"
     rows, cols = screen.getmaxyx()
     col = (cols - len(text)) // 2
-    screen.addstr(10, col, text)
+    screen.addstr(_TOTAL_ROW, col, text)
 
 
 def draw_input(screen: Screen, prompt: str, current_input: str) -> None:
-    screen.addstr(12, 2, f"{prompt}: {current_input}_")
+    screen.addstr(_TOTAL_ROW + 2, 2, f"{prompt}: {current_input}_")
 
 
 def draw_progress_and_advance(screen: Screen, state: GameState) -> None:
     if state.advance_available:
         next_level = state.level + 1
-        screen.addstr(14, 2, f"Press . to advance to level {next_level}")
+        screen.addstr(_TOTAL_ROW + 4, 2, f"Press . to advance to level {next_level}")
 
 
 def draw_category_select(
