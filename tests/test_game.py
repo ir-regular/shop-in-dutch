@@ -1,6 +1,6 @@
 import random
 
-from shop_in_dutch.config import LEVEL_CONFIGS, PRICE_LIST_SIZE
+from shop_in_dutch.config import LEVEL_CONFIGS, PRICE_LIST_SIZE, LevelConfig
 from shop_in_dutch.game import (
     check_answer,
     check_cents,
@@ -164,6 +164,81 @@ def test_generate_round_total_within_max_many_seeds() -> None:
                 f"level {level_num} seed {seed}: "
                 f"total {r.total_price} > max {level.max_total}"
             )
+
+
+def test_generate_round_tight_budget_two_items_at_max_price() -> None:
+    """max_total exactly equals items * max_price — every item must get max."""
+    level = LevelConfig(
+        items=2,
+        hints=True,
+        min_price=Price(10, 0),
+        max_price=Price(10, 0),
+        max_total=Price(20, 0),
+        use_quantities=False,
+        use_units=False,
+    )
+    for seed in range(50):
+        r = generate_round(FRUIT, level, NUMBERS, random.Random(seed))
+        assert r.total_price == Price(20, 0)
+
+
+def test_generate_round_tight_budget_cannot_exceed() -> None:
+    """max_total less than items * max_price — total must stay within budget."""
+    level = LevelConfig(
+        items=3,
+        hints=True,
+        min_price=Price(1, 0),
+        max_price=Price(10, 0),
+        max_total=Price(10, 0),
+        use_quantities=False,
+        use_units=False,
+    )
+    for seed in range(100):
+        r = generate_round(FRUIT, level, NUMBERS, random.Random(seed))
+        assert r.total_price <= Price(10, 0), (
+            f"seed {seed}: total {r.total_price} > max Price(10, 0)"
+        )
+
+
+def test_generate_round_min_equals_max_price() -> None:
+    """When min_price == max_price, every item gets that exact price."""
+    level = LevelConfig(
+        items=3,
+        hints=True,
+        min_price=Price(5, 0),
+        max_price=Price(5, 0),
+        max_total=Price(15, 0),
+        use_quantities=False,
+        use_units=False,
+    )
+    r = generate_round(FRUIT, level, NUMBERS, random.Random(42))
+    assert r.total_price == Price(15, 0)
+    price_map = dict(r.price_list)
+    for item in r.shopping_list:
+        assert price_map[item] == Price(5, 0)
+
+
+def test_generate_round_budget_forces_min_on_later_items() -> None:
+    """If early items use most of the budget, later items get min_price."""
+    level = LevelConfig(
+        items=2,
+        hints=True,
+        min_price=Price(1, 0),
+        max_price=Price(9, 0),
+        max_total=Price(10, 0),
+        use_quantities=False,
+        use_units=False,
+    )
+    for seed in range(100):
+        r = generate_round(FRUIT, level, NUMBERS, random.Random(seed))
+        assert r.total_price <= Price(10, 0), (
+            f"seed {seed}: total {r.total_price} > max Price(10, 0)"
+        )
+        # Each price must be within bounds
+        price_map = dict(r.price_list)
+        for item in r.shopping_list:
+            assert price_map[item] >= Price(1, 0)
+            assert price_map[item] <= Price(9, 0)
 
 
 def test_generate_round_total_is_sum_of_shopping_list() -> None:
