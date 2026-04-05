@@ -33,6 +33,7 @@ uv run --frozen --offline pytest -k "test_name"
 ### Test Coverage
 - 100% coverage is enforced — `mise run test` will fail if coverage drops below 100%
 - Add tests for every new file and feature
+- **Exception:** `src/shop_in_dutch/ui.py` and `src/shop_in_dutch/screen.py` are excluded from coverage — these are thin curses wrappers. UI rendering is validated via syrupy snapshot tests using `FakeScreen` instead.
 
 ### Code Style
 - Use ruff for formatting and linting (runs automatically via `mise run lint`)
