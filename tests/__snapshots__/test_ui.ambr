@@ -1,0 +1,141 @@
+# serializer version: 1
+# name: test_draw_advance_prompt
+  '''
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    Press . to advance to level 2
+  '''
+# ---
+# name: test_draw_category_select
+  '''
+    Dutch Shopping Game
+  
+    Select categories (space to toggle, enter to start):
+  
+    > [x] Fruit
+      [ ] Vegetables
+      [ ] Dairy
+  
+    At least one category must be selected.
+  '''
+# ---
+# name: test_draw_header_no_advance
+  ' Level 1                                                      4/20 translations'
+# ---
+# name: test_draw_input
+  '''
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    Translate item 1: mel_
+  '''
+# ---
+# name: test_draw_no_advance_prompt_when_unavailable
+  ''
+# ---
+# name: test_draw_price_list_hints_off
+  '''
+  
+                                            ┌─ Prices ──────────────────┐
+                                            │ milk .......................... €2.0
+                                            │ bread ......................... €1.0
+                                            │ cheese ........................ €3.0
+                                            │ apple ......................... €1.0
+                                            │ butter ........................ €2.0
+                                            │ rice .......................... €1.0
+                                            │ egg ........................... €1.0
+                                            └────────────────────────────────────┘
+  '''
+# ---
+# name: test_draw_price_list_hints_on
+  '''
+  
+                                            ┌─ Prices ──────────────────┐
+                                            │ melk .......................... €2.0
+                                            │ brood ......................... €1.0
+                                            │ kaas .......................... €3.0
+                                            │ appel ......................... €1.0
+                                            │ boter ......................... €2.0
+                                            │ rijst ......................... €1.0
+                                            │ ei ............................ €1.0
+                                            └────────────────────────────────────┘
+  '''
+# ---
+# name: test_draw_price_list_revealed
+  '''
+  
+                                            ┌─ Prices ──────────────────┐
+                                            │ melk .......................... €2.0
+                                            │ brood ......................... €1.0
+                                            │ kaas .......................... €3.0
+                                            │ appel ......................... €1.0
+                                            │ boter ......................... €2.0
+                                            │ rijst ......................... €1.0
+                                            │ ei ............................ €1.0
+                                            └────────────────────────────────────┘
+  '''
+# ---
+# name: test_draw_running_total
+  '''
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+                                Running total: €3.50
+  '''
+# ---
+# name: test_draw_shopping_list_all_pending
+  '''
+  
+  ┌─ Shopping List ────────────┐
+  │ 1. milk           [ ]           │
+  │ 2. bread                        │
+  │ 3. cheese                       │
+  │                                    │
+  │                                    │
+  │                                    │
+  │                                    │
+  └────────────────────────────────────┘
+  '''
+# ---
+# name: test_draw_shopping_list_mixed_results
+  '''
+  
+  ┌─ Shopping List ────────────┐
+  │ 1. milk           [✓]           │
+  │ 2. bread          [✗ → brood]   │
+  │ 3. cheese         [ ]           │
+  │                                    │
+  │                                    │
+  │                                    │
+  │                                    │
+  └────────────────────────────────────┘
+  '''
+# ---
