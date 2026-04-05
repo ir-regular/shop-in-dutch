@@ -1,4 +1,9 @@
-from shop_in_dutch.config import LEVEL_CONFIGS, PRICE_LIST_SIZE, TRANSLATIONS_NEEDED, can_advance
+from shop_in_dutch.config import (
+    LEVEL_CONFIGS,
+    PRICE_LIST_SIZE,
+    TRANSLATIONS_NEEDED,
+    can_advance,
+)
 from shop_in_dutch.state import GameState
 
 

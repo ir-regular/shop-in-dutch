@@ -1,0 +1,17 @@
+{
+  "category": "fruit",
+  "display_name": "Fruit",
+  "items": [
+    {"english": "apple", "english_plural": "apples", "dutch": "appel", "dutch_plural": "appels", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "banana", "english_plural": "bananas", "dutch": "banaan", "dutch_plural": "bananen", "unit_english": "bunch", "unit_english_plural": "bunches", "unit_dutch": "tros", "unit_dutch_plural": "trossen"},
+    {"english": "orange", "english_plural": "oranges", "dutch": "sinaasappel", "dutch_plural": "sinaasappels", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "grape", "english_plural": "grapes", "dutch": "druif", "dutch_plural": "druiven", "unit_english": "bunch", "unit_english_plural": "bunches", "unit_dutch": "tros", "unit_dutch_plural": "trossen"},
+    {"english": "pear", "english_plural": "pears", "dutch": "peer", "dutch_plural": "peren", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "strawberry", "english_plural": "strawberries", "dutch": "aardbei", "dutch_plural": "aardbeien", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "lemon", "english_plural": "lemons", "dutch": "citroen", "dutch_plural": "citroenen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "mango", "english_plural": "mangoes", "dutch": "mango", "dutch_plural": "mango's", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "pineapple", "english_plural": "pineapples", "dutch": "ananas", "dutch_plural": "ananassen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "watermelon", "english_plural": "watermelons", "dutch": "watermeloen", "dutch_plural": "watermeloenen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "peach", "english_plural": "peaches", "dutch": "perzik", "dutch_plural": "perziken", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null}
+  ]
+}

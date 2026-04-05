@@ -1,0 +1,17 @@
+{
+  "category": "cosmetics",
+  "display_name": "Cosmetics",
+  "items": [
+    {"english": "soap", "english_plural": "soap", "dutch": "zeep", "dutch_plural": "zeep", "unit_english": "bar", "unit_english_plural": "bars", "unit_dutch": "stuk", "unit_dutch_plural": "stukken"},
+    {"english": "shampoo", "english_plural": "shampoo", "dutch": "shampoo", "dutch_plural": "shampoo", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
+    {"english": "toothpaste", "english_plural": "toothpaste", "dutch": "tandpasta", "dutch_plural": "tandpasta", "unit_english": "tube", "unit_english_plural": "tubes", "unit_dutch": "tube", "unit_dutch_plural": "tubes"},
+    {"english": "toothbrush", "english_plural": "toothbrushes", "dutch": "tandenborstel", "dutch_plural": "tandenborstels", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "deodorant", "english_plural": "deodorant", "dutch": "deodorant", "dutch_plural": "deodorant", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "sunscreen", "english_plural": "sunscreen", "dutch": "zonnebrand", "dutch_plural": "zonnebrand", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
+    {"english": "comb", "english_plural": "combs", "dutch": "kam", "dutch_plural": "kammen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "razor", "english_plural": "razors", "dutch": "scheermesje", "dutch_plural": "scheermesjes", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "lotion", "english_plural": "lotion", "dutch": "lotion", "dutch_plural": "lotion", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
+    {"english": "perfume", "english_plural": "perfume", "dutch": "parfum", "dutch_plural": "parfum", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
+    {"english": "conditioner", "english_plural": "conditioner", "dutch": "conditioner", "dutch_plural": "conditioner", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"}
+  ]
+}
