@@ -87,6 +87,63 @@ def test_check_total_with_cents() -> None:
     assert check_total("drie euro vijftig", Price(3, 50), NUMBERS) is True
 
 
+# --- _rand_price via generate_round ---
+
+
+def test_generate_round_whole_euros_only_when_cents_step_zero() -> None:
+    level = LevelConfig(
+        items=2,
+        hints=True,
+        min_price=Price(1, 0),
+        max_price=Price(5, 0),
+        max_total=Price(10, 0),
+        use_quantities=False,
+        use_units=False,
+        cents_step=0,
+    )
+    for seed in range(50):
+        r = generate_round(FRUIT, level, NUMBERS, random.Random(seed))
+        for _, price in r.price_list:
+            assert price.cents == 0, f"seed {seed}: got cents in {price}"
+
+
+def test_generate_round_10_cent_steps_when_cents_step_10() -> None:
+    level = LevelConfig(
+        items=2,
+        hints=True,
+        min_price=Price(1, 0),
+        max_price=Price(5, 0),
+        max_total=Price(10, 0),
+        use_quantities=False,
+        use_units=False,
+        cents_step=10,
+    )
+    for seed in range(50):
+        r = generate_round(FRUIT, level, NUMBERS, random.Random(seed))
+        for _, price in r.price_list:
+            assert price.cents % 10 == 0, f"seed {seed}: {price} not 10-cent step"
+
+
+def test_generate_round_any_cents_when_cents_step_1() -> None:
+    level = LevelConfig(
+        items=2,
+        hints=True,
+        min_price=Price(1, 0),
+        max_price=Price(5, 0),
+        max_total=Price(10, 0),
+        use_quantities=False,
+        use_units=False,
+        cents_step=1,
+    )
+    all_cents: set[int] = set()
+    for seed in range(200):
+        r = generate_round(FRUIT, level, NUMBERS, random.Random(seed))
+        for _, price in r.price_list:
+            all_cents.add(price.cents)
+    non_tens = {c for c in all_cents if c % 10 != 0}
+    assert non_tens, "Expected some non-10-multiple cent values"
+
+
 # --- check_euros ---
 
 

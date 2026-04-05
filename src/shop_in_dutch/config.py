@@ -14,6 +14,7 @@ class LevelConfig:
     max_total: Price
     use_quantities: bool
     use_units: bool
+    cents_step: int = 0  # 0 = whole euros, 10 = 10-cent steps, 1 = any cent
 
 
 LEVEL_CONFIGS: dict[int, LevelConfig] = {
@@ -52,6 +53,7 @@ LEVEL_CONFIGS: dict[int, LevelConfig] = {
         max_total=Price(20, 0),
         use_quantities=True,
         use_units=False,
+        cents_step=10,
     ),
     5: LevelConfig(
         items=5,
@@ -61,6 +63,7 @@ LEVEL_CONFIGS: dict[int, LevelConfig] = {
         max_total=Price(50, 0),
         use_quantities=True,
         use_units=True,
+        cents_step=1,
     ),
 }
 

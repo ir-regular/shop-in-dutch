@@ -28,11 +28,25 @@ def check_cents(given: str, cents: int, numbers: dict[int, str]) -> bool:
     return normalise(given) == normalise(numbers[cents])
 
 
+def _rand_price(
+    min_cents: int, max_cents: int, cents_step: int, rng: random.Random
+) -> int:
+    """Pick a random price in cents, snapped to cents_step."""
+    if cents_step == 0:
+        # Whole euros only
+        lo = (min_cents + 99) // 100  # ceil to next euro
+        hi = max_cents // 100  # floor to euro
+        return rng.randint(lo, hi) * 100
+    steps = list(range(min_cents, max_cents + 1, cents_step))
+    return rng.choice(steps)
+
+
 def _pick_price(level: LevelConfig, rng: random.Random) -> Price:
-    """Pick a random whole-euro price within level bounds."""
-    min_euros = level.min_price.euros
-    max_euros = level.max_price.euros
-    return Price(rng.randint(min_euros, max_euros), 0)
+    """Pick a random price within level bounds, respecting cents_step."""
+    min_c = level.min_price.euros * 100 + level.min_price.cents
+    max_c = level.max_price.euros * 100 + level.max_price.cents
+    pc = _rand_price(min_c, max_c, level.cents_step, rng)
+    return Price(pc // 100, pc % 100)
 
 
 def generate_round(
@@ -64,7 +78,7 @@ def generate_round(
     for i in range(n):
         headroom = budget_cents - sum(prices_cents)
         cap = min(max_cents, prices_cents[i] + headroom)
-        prices_cents[i] = rng.randint(min_cents, cap)
+        prices_cents[i] = _rand_price(min_cents, cap, level.cents_step, rng)
 
     shopping_prices: dict[GroceryItem, Price] = {}
     for item, pc in zip(shopping_list, prices_cents):
