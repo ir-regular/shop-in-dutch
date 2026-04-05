@@ -24,6 +24,18 @@ from shop_in_dutch.ui import (
 )
 
 
+class _Quit(Exception):
+    pass
+
+
+def _getch(stdscr: curses.window) -> int:
+    """Read a key, raising _Quit on ESC."""
+    key = _getch(stdscr)
+    if key == 27:  # ESC
+        raise _Quit
+    return key
+
+
 def _read_string(stdscr: curses.window, prompt_row: int, prompt: str) -> str:
     """Read a string from the user, showing typed characters on screen."""
     buf = ""
@@ -33,7 +45,7 @@ def _read_string(stdscr: curses.window, prompt_row: int, prompt: str) -> str:
         # We just show the input line.
         stdscr.addstr(prompt_row, 2, f"{prompt}: {buf}_")
         stdscr.refresh()
-        key = stdscr.getch()
+        key = _getch(stdscr)
         if key in (curses.KEY_ENTER, 10, 13):
             return buf
         elif key in (curses.KEY_BACKSPACE, 127, 8):
@@ -57,7 +69,7 @@ def _category_select(
         draw_category_select(screen, categories, display_names, selected, cursor)
         screen.refresh()
 
-        key = stdscr.getch()
+        key = _getch(stdscr)
         if key == curses.KEY_UP:
             cursor = max(0, cursor - 1)
         elif key == curses.KEY_DOWN:
@@ -141,7 +153,7 @@ def run_game(stdscr: curses.window) -> None:
                     False,
                     feedback,
                 )
-                key = stdscr.getch()
+                key = _getch(stdscr)
                 if key in (curses.KEY_ENTER, 10, 13):
                     break
                 elif key in (curses.KEY_BACKSPACE, 127, 8):
@@ -173,7 +185,7 @@ def run_game(stdscr: curses.window) -> None:
                 False,
                 feedback,
             )
-            key = stdscr.getch()
+            key = _getch(stdscr)
             if key in (curses.KEY_ENTER, 10, 13):
                 break
             elif key in (curses.KEY_BACKSPACE, 127, 8):
@@ -204,7 +216,7 @@ def run_game(stdscr: curses.window) -> None:
                     False,
                     feedback,
                 )
-                key = stdscr.getch()
+                key = _getch(stdscr)
                 if key in (curses.KEY_ENTER, 10, 13):
                     break
                 elif key in (curses.KEY_BACKSPACE, 127, 8):
@@ -239,7 +251,7 @@ def run_game(stdscr: curses.window) -> None:
                 True,
                 feedback,
             )
-            key = stdscr.getch()
+            key = _getch(stdscr)
             if key == ord(".") and state.advance_available:
                 state.level += 1
                 state.correct_at_level = 0
@@ -253,7 +265,7 @@ def run_game(stdscr: curses.window) -> None:
 def main() -> None:
     try:
         curses.wrapper(run_game)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, _Quit):
         pass
 
 
