@@ -76,6 +76,7 @@ def _draw_game(
     input_prompt: str,
     input_buf: str,
     reveal_dutch: bool,
+    feedback: str = "",
 ) -> None:
     screen.clear()
     level_config = LEVEL_CONFIGS[state.level]
@@ -90,7 +91,7 @@ def _draw_game(
             price_map = dict(state.current_round.price_list)
             running_total = running_total + price_map[item]
     draw_running_total(screen, running_total)
-    draw_input(screen, input_prompt, input_buf)
+    draw_input(screen, input_prompt, input_buf, feedback)
     draw_progress_and_advance(screen, state)
     screen.refresh()
 
@@ -120,45 +121,36 @@ def run_game(stdscr: curses.window) -> None:
         round_ = state.current_round
 
         # Translation phase
+        feedback = ""
         for idx, item in enumerate(round_.shopping_list):
+            buf = ""
+            # Input loop
             while True:
                 _draw_game(
-                    stdscr, screen, state, idx, f"Translate item {idx + 1}", "", False
+                    stdscr,
+                    screen,
+                    state,
+                    idx,
+                    f"Translate item {idx + 1}",
+                    buf,
+                    False,
+                    feedback,
                 )
-                buf = ""
-                # Input loop
-                while True:
-                    _draw_game(
-                        stdscr,
-                        screen,
-                        state,
-                        idx,
-                        f"Translate item {idx + 1}",
-                        buf,
-                        False,
-                    )
-                    key = stdscr.getch()
-                    if key in (curses.KEY_ENTER, 10, 13):
-                        break
-                    elif key in (curses.KEY_BACKSPACE, 127, 8):
-                        buf = buf[:-1]
-                    elif 32 <= key <= 126:
-                        buf += chr(key)
+                key = stdscr.getch()
+                if key in (curses.KEY_ENTER, 10, 13):
+                    break
+                elif key in (curses.KEY_BACKSPACE, 127, 8):
+                    buf = buf[:-1]
+                elif 32 <= key <= 126:
+                    buf += chr(key)
 
-                correct = record_answer(state, item, buf)
-                round_.translations_given[item.english] = buf
-                round_.correct[item.english] = correct
-
-                # Show feedback and wait for keypress to continue
-                if correct:
-                    feedback = "Correct! Press any key to continue"
-                else:
-                    feedback = (
-                        f'Wrong — it\'s "{item.dutch}". Press any key to continue'
-                    )
-                _draw_game(stdscr, screen, state, idx, feedback, "", False)
-                stdscr.getch()
-                break
+            correct = record_answer(state, item, buf)
+            round_.translations_given[item.english] = buf
+            round_.correct[item.english] = correct
+            if correct:
+                feedback = f"Correct!"
+            else:
+                feedback = f'Wrong — it\'s "{item.dutch}"'
 
         round_.phase = Phase.TOTAL
 

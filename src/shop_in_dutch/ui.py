@@ -113,14 +113,18 @@ def draw_running_total(screen: Screen, total: Price) -> None:
     screen.addstr(_TOTAL_ROW, col, text)
 
 
-def draw_input(screen: Screen, prompt: str, current_input: str) -> None:
-    screen.addstr(_TOTAL_ROW + 2, 2, f"{prompt}: {current_input}_")
+def draw_input(
+    screen: Screen, prompt: str, current_input: str, feedback: str = ""
+) -> None:
+    if feedback:
+        screen.addstr(_TOTAL_ROW + 2, 2, feedback)
+    screen.addstr(_TOTAL_ROW + 3, 2, f"{prompt}: {current_input}_")
 
 
 def draw_progress_and_advance(screen: Screen, state: GameState) -> None:
     if state.advance_available:
         next_level = state.level + 1
-        screen.addstr(_TOTAL_ROW + 4, 2, f"Press . to advance to level {next_level}")
+        screen.addstr(_TOTAL_ROW + 5, 2, f"Press . to advance to level {next_level}")
 
 
 def draw_category_select(
