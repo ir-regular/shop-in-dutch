@@ -47,7 +47,7 @@ def draw_shopping_list(
     current_idx: int,
 ) -> None:
     """Draw the left panel showing shopping list items and their status."""
-    row = 1
+    row = 2
     screen.addstr(row, _LEFT_COL, _box_top("Shopping List"))
     row += 1
     for i, item in enumerate(round.shopping_list):
@@ -82,7 +82,7 @@ def draw_price_list(
     On hint levels (level.hints=True), item names shown in Dutch.
     On no-hint levels, shown in English unless reveal_dutch=True.
     """
-    row = 1
+    row = 2
     screen.addstr(row, _RIGHT_COL, _box_top("Prices"))
     row += 1
     for item, price in round.price_list:
@@ -102,8 +102,8 @@ def draw_price_list(
     screen.addstr(row, _RIGHT_COL, _box_bottom())
 
 
-# Running total goes below both panels: header(1) + border(1) + items(PRICE_LIST_SIZE) + border(1) + gap(1)
-_TOTAL_ROW = 1 + 1 + PRICE_LIST_SIZE + 1 + 1
+# Running total goes below both panels: header(1) + gap(1) + border(1) + items(PRICE_LIST_SIZE) + border(1) + gap(1)
+_TOTAL_ROW = 1 + 1 + 1 + PRICE_LIST_SIZE + 1 + 1
 
 
 def draw_running_total(screen: Screen, total: Price) -> None:

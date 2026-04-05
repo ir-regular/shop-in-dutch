@@ -20,6 +20,7 @@
   
   
   
+  
     Press . to advance to level 2
   '''
 # ---
@@ -58,6 +59,7 @@
   
   
   
+  
     Translate item 1: mel_
   '''
 # ---
@@ -66,6 +68,7 @@
 # ---
 # name: test_draw_price_list_hints_off
   '''
+  
   
                                             ┌─ Prices ───────────────────────────┐
                                             │ milk ....................... €2.00 │
@@ -84,6 +87,7 @@
 # name: test_draw_price_list_hints_on
   '''
   
+  
                                             ┌─ Prices ───────────────────────────┐
                                             │ melk ....................... €2.00 │
                                             │ brood ...................... €1.00 │
@@ -100,6 +104,7 @@
 # ---
 # name: test_draw_price_list_revealed
   '''
+  
   
                                             ┌─ Prices ───────────────────────────┐
                                             │ melk ....................... €2.00 │
@@ -131,11 +136,13 @@
   
   
   
+  
                                 Running total: €3.50
   '''
 # ---
 # name: test_draw_shopping_list_all_pending
   '''
+  
   
   ┌─ Shopping List ────────────────────┐
   │ 1. milk           [ ]              │
@@ -153,6 +160,7 @@
 # ---
 # name: test_draw_shopping_list_mixed_results
   '''
+  
   
   ┌─ Shopping List ────────────────────┐
   │ 1. milk           [✓]              │

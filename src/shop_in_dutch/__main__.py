@@ -153,9 +153,9 @@ def run_game(stdscr: curses.window) -> None:
             round_.translations_given[item.english] = buf
             round_.correct[item.english] = correct
             if correct:
-                feedback = f"Correct!"
+                feedback = f'Correct! "{item.english}" is "{item.dutch}"'
             else:
-                feedback = f'Wrong — it\'s "{item.dutch}"'
+                feedback = f'Wrong — "{item.english}" is "{item.dutch}"'
 
         round_.phase = Phase.TOTAL
         total = round_.total_price
