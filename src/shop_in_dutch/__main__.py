@@ -172,7 +172,7 @@ def run_game(stdscr: curses.window) -> None:
         round_.phase = Phase.TOTAL
         total = round_.total_price
 
-        # Euro part
+        # Euro part — reveal Dutch names on the price list now
         buf = ""
         while True:
             _draw_game(
@@ -182,7 +182,7 @@ def run_game(stdscr: curses.window) -> None:
                 len(round_.shopping_list),
                 "Total in Dutch (euros)",
                 buf,
-                False,
+                True,
                 feedback,
             )
             key = _getch(stdscr)
@@ -213,7 +213,7 @@ def run_game(stdscr: curses.window) -> None:
                     len(round_.shopping_list),
                     "Total in Dutch (cents)",
                     buf,
-                    False,
+                    True,
                     feedback,
                 )
                 key = _getch(stdscr)
