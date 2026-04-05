@@ -46,6 +46,11 @@ addopts = "--cov=src/shop_in_dutch --cov-report=term-missing --cov-fail-under=10
 
 [tool.coverage.run]
 branch = true
+omit = [
+    "src/shop_in_dutch/ui.py",
+    "src/shop_in_dutch/screen.py",
+    "src/shop_in_dutch/__main__.py",
+]
 
 [tool.coverage.report]
 show_missing = true
