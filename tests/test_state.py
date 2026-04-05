@@ -18,6 +18,13 @@ def test_price_sum_via_start() -> None:
     assert sum(prices, start=Price(0, 0)) == Price(4, 25)
 
 
+def test_price_ordering() -> None:
+    assert Price(1, 0) < Price(2, 0)
+    assert Price(1, 50) <= Price(1, 50)
+    assert Price(3, 0) > Price(2, 99)
+    assert Price(1, 0) >= Price(1, 0)
+
+
 def test_price_frozen() -> None:
     p = Price(1, 0)
     try:
