@@ -4,7 +4,12 @@ import curses
 import random
 
 from shop_in_dutch.config import LEVEL_CONFIGS, can_advance
-from shop_in_dutch.data import load_categories, load_display_names, load_numbers
+from shop_in_dutch.data import (
+    format_price_dutch,
+    load_categories,
+    load_display_names,
+    load_numbers,
+)
 from shop_in_dutch.game import check_total, generate_round, record_answer
 from shop_in_dutch.screen import CursesScreen, Screen
 from shop_in_dutch.state import GameState, Phase, Price
@@ -155,6 +160,7 @@ def run_game(stdscr: curses.window) -> None:
         round_.phase = Phase.TOTAL
 
         # Total price phase
+        buf = ""
         while True:
             _draw_game(
                 stdscr,
@@ -162,40 +168,24 @@ def run_game(stdscr: curses.window) -> None:
                 state,
                 len(round_.shopping_list),
                 "Total price in Dutch",
-                "",
-                False,
-            )
-            buf = ""
-            while True:
-                _draw_game(
-                    stdscr,
-                    screen,
-                    state,
-                    len(round_.shopping_list),
-                    "Total price in Dutch",
-                    buf,
-                    False,
-                )
-                key = stdscr.getch()
-                if key in (curses.KEY_ENTER, 10, 13):
-                    break
-                elif key in (curses.KEY_BACKSPACE, 127, 8):
-                    buf = buf[:-1]
-                elif 32 <= key <= 126:
-                    buf += chr(key)
-
-            total_correct = check_total(buf, round_.total_price, numbers)
-            _draw_game(
-                stdscr,
-                screen,
-                state,
-                len(round_.shopping_list),
-                "Total price in Dutch",
                 buf,
-                True,
+                False,
+                feedback,
             )
-            stdscr.getch()
-            break
+            key = stdscr.getch()
+            if key in (curses.KEY_ENTER, 10, 13):
+                break
+            elif key in (curses.KEY_BACKSPACE, 127, 8):
+                buf = buf[:-1]
+            elif 32 <= key <= 126:
+                buf += chr(key)
+
+        total_correct = check_total(buf, round_.total_price, numbers)
+        if total_correct:
+            feedback = "Correct!"
+        else:
+            expected = format_price_dutch(round_.total_price, numbers)
+            feedback = f'Wrong — it\'s "{expected}"'
 
         round_.phase = Phase.FEEDBACK
 
@@ -206,7 +196,14 @@ def run_game(stdscr: curses.window) -> None:
         # Wait for next round or level advance
         while True:
             _draw_game(
-                stdscr, screen, state, -1, "Press Enter for next round", "", True
+                stdscr,
+                screen,
+                state,
+                -1,
+                "Press Enter for next round",
+                "",
+                True,
+                feedback,
             )
             key = stdscr.getch()
             if key == ord(".") and state.advance_available:
