@@ -149,10 +149,14 @@ def run_game(stdscr: curses.window) -> None:
                 round_.translations_given[item.english] = buf
                 round_.correct[item.english] = correct
 
-                # Show feedback briefly then move on
-                _draw_game(
-                    stdscr, screen, state, idx, f"Translate item {idx + 1}", buf, False
-                )
+                # Show feedback and wait for keypress to continue
+                if correct:
+                    feedback = "Correct! Press any key to continue"
+                else:
+                    feedback = (
+                        f'Wrong — it\'s "{item.dutch}". Press any key to continue'
+                    )
+                _draw_game(stdscr, screen, state, idx, feedback, "", False)
                 stdscr.getch()
                 break
 
