@@ -170,7 +170,16 @@ def run_game(stdscr: curses.window) -> None:
                 feedback = f'Wrong — "{item.english}" is "{item.dutch}"'
 
         round_.phase = Phase.TOTAL
-        total = round_.total_price
+        # Total is only the sum of correctly-translated items
+        price_map = dict(round_.price_list)
+        total = sum(
+            (
+                price_map[item]
+                for item in round_.shopping_list
+                if round_.correct.get(item.english)
+            ),
+            start=Price(0, 0),
+        )
 
         # Euro part — reveal Dutch names on the price list now
         buf = ""
