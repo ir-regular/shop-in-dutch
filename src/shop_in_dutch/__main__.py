@@ -30,7 +30,7 @@ class _Quit(Exception):
 
 def _getch(stdscr: curses.window) -> int:
     """Read a key, raising _Quit on ESC."""
-    key = _getch(stdscr)
+    key = stdscr.getch()
     if key == 27:  # ESC
         raise _Quit
     return key
