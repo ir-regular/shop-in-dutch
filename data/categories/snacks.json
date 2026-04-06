@@ -3,7 +3,7 @@
   "display_name": "Snacks",
   "items": [
     {"english": "crisps", "english_plural": "crisps", "dutch": "chips", "dutch_plural": "chips", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
-    {"english": "chocolate", "english_plural": "chocolates", "dutch": "chocolade", "dutch_plural": "chocolade", "unit_english": "bar", "unit_english_plural": "bars", "unit_dutch": "reep", "unit_dutch_plural": "repen"},
+    {"english": "chocolate", "english_plural": "chocolate", "dutch": "chocolade", "dutch_plural": "chocolade", "unit_english": "bar", "unit_english_plural": "bars", "unit_dutch": "reep", "unit_dutch_plural": "repen"},
     {"english": "sweets", "english_plural": "sweets", "dutch": "snoep", "dutch_plural": "snoep", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
     {"english": "nuts", "english_plural": "nuts", "dutch": "noten", "dutch_plural": "noten", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},
     {"english": "popcorn", "english_plural": "popcorn", "dutch": "popcorn", "dutch_plural": "popcorn", "unit_english": "bag", "unit_english_plural": "bags", "unit_dutch": "zak", "unit_dutch_plural": "zakken"},

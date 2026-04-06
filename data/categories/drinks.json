@@ -2,15 +2,15 @@
   "category": "drinks",
   "display_name": "Drinks",
   "items": [
-    {"english": "water", "english_plural": "water", "dutch": "water", "dutch_plural": "waters", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
+    {"english": "water", "english_plural": "water", "dutch": "water", "dutch_plural": "water", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
     {"english": "coffee", "english_plural": "coffee", "dutch": "koffie", "dutch_plural": "koffie", "unit_english": "pack", "unit_english_plural": "packs", "unit_dutch": "pak", "unit_dutch_plural": "pakken"},
     {"english": "tea", "english_plural": "tea", "dutch": "thee", "dutch_plural": "thee", "unit_english": "packet", "unit_english_plural": "packets", "unit_dutch": "pakje", "unit_dutch_plural": "pakjes"},
     {"english": "herbal tea", "english_plural": "herbal tea", "dutch": "kruidenthee", "dutch_plural": "kruidenthee", "unit_english": "packet", "unit_english_plural": "packets", "unit_dutch": "pakje", "unit_dutch_plural": "pakjes"},
     {"english": "orange juice", "english_plural": "orange juice", "dutch": "jus d'orange", "dutch_plural": "jus d'orange", "unit_english": "carton", "unit_english_plural": "cartons", "unit_dutch": "pak", "unit_dutch_plural": "pakken"},
     {"english": "apple juice", "english_plural": "apple juice", "dutch": "appelsap", "dutch_plural": "appelsap", "unit_english": "carton", "unit_english_plural": "cartons", "unit_dutch": "pak", "unit_dutch_plural": "pakken"},
-    {"english": "beer", "english_plural": "beers", "dutch": "bier", "dutch_plural": "bieren", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
-    {"english": "wine", "english_plural": "wines", "dutch": "wijn", "dutch_plural": "wijnen", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
+    {"english": "beer", "english_plural": "beers", "dutch": "bier", "dutch_plural": "bier", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
+    {"english": "wine", "english_plural": "wine", "dutch": "wijn", "dutch_plural": "wijn", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
     {"english": "soft drink", "english_plural": "soft drinks", "dutch": "frisdrank", "dutch_plural": "frisdranken", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
-    {"english": "cola", "english_plural": "colas", "dutch": "cola", "dutch_plural": "cola's", "unit_english": "can", "unit_english_plural": "cans", "unit_dutch": "blikje", "unit_dutch_plural": "blikjes"}
+    {"english": "cola", "english_plural": "colas", "dutch": "cola", "dutch_plural": "cola", "unit_english": "can", "unit_english_plural": "cans", "unit_dutch": "blikje", "unit_dutch_plural": "blikjes"}
   ]
 }

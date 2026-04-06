@@ -7,7 +7,7 @@
     {"english": "beef", "english_plural": "beef", "dutch": "rundvlees", "dutch_plural": "rundvlees", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "pork", "english_plural": "pork", "dutch": "varkensvlees", "dutch_plural": "varkensvlees", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "salmon", "english_plural": "salmon", "dutch": "zalm", "dutch_plural": "zalm", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
-    {"english": "shrimp", "english_plural": "shrimp", "dutch": "garnaal", "dutch_plural": "garnalen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "shrimp", "english_plural": "shrimps", "dutch": "garnaal", "dutch_plural": "garnalen", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "sausage", "english_plural": "sausages", "dutch": "worst", "dutch_plural": "worsten", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "ham", "english_plural": "ham", "dutch": "ham", "dutch_plural": "ham", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
     {"english": "tuna", "english_plural": "tuna", "dutch": "tonijn", "dutch_plural": "tonijn", "unit_english": "tin", "unit_english_plural": "tins", "unit_dutch": "blik", "unit_dutch_plural": "blikken"},
