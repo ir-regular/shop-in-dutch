@@ -2,16 +2,16 @@ from __future__ import annotations
 
 import curses
 import random
+import sys
 
-from shop_in_dutch.config import LEVEL_CONFIGS, can_advance
+from shop_in_dutch.config import LEVEL_CONFIGS, TRANSLATIONS_NEEDED, can_advance
 from shop_in_dutch.data import (
-    format_price_dutch,
     load_categories,
     load_display_names,
     load_numbers,
 )
 from shop_in_dutch.game import check_cents, check_euros, generate_round, record_answer
-from shop_in_dutch.screen import CursesScreen, Screen
+from shop_in_dutch.screen import CursesScreen
 from shop_in_dutch.state import GameState, Phase, Price
 from shop_in_dutch.ui import (
     draw_category_select,
@@ -272,6 +272,10 @@ def run_game(stdscr: curses.window) -> None:
 
 
 def main() -> None:
+    if "--freeplay" in sys.argv:
+        for level in TRANSLATIONS_NEEDED:
+            if TRANSLATIONS_NEEDED[level] is not None:
+                TRANSLATIONS_NEEDED[level] = 1
     try:
         curses.wrapper(run_game)
     except (KeyboardInterrupt, _Quit):

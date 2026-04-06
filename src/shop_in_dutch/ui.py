@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from shop_in_dutch.config import PRICE_LIST_SIZE, LevelConfig
+from shop_in_dutch.config import PRICE_LIST_SIZE, TRANSLATIONS_NEEDED, LevelConfig
 from shop_in_dutch.screen import Screen
-from shop_in_dutch.state import GameState, Phase, Price, Round
+from shop_in_dutch.state import GameState, Price, Round
 
 # Panel dimensions (fits in 80×24)
 _LEFT_COL = 0
@@ -35,8 +35,11 @@ def _box_bottom() -> str:
 def draw_header(screen: Screen, state: GameState) -> None:
     rows, cols = screen.getmaxyx()
     level_text = f" Level {state.level}"
-    needed = 20  # default, shown even when not advancing
-    progress_text = f"{state.correct_at_level}/{needed} translations"
+    needed = TRANSLATIONS_NEEDED.get(state.level)
+    if needed is not None:
+        progress_text = f"{state.correct_at_level}/{needed} translations"
+    else:
+        progress_text = f"{state.correct_at_level} translations"
     screen.addstr(0, 0, level_text)
     screen.addstr(0, cols - len(progress_text) - 1, progress_text)
 
@@ -102,7 +105,7 @@ def draw_price_list(
     screen.addstr(row, _RIGHT_COL, _box_bottom())
 
 
-# Running total goes below both panels: header(1) + gap(1) + border(1) + items(PRICE_LIST_SIZE) + border(1) + gap(1)
+# Running total: header(1) + gap(1) + border(1) + items + border(1) + gap(1)
 _TOTAL_ROW = 1 + 1 + 1 + PRICE_LIST_SIZE + 1 + 1
 
 

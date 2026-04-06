@@ -11,7 +11,6 @@ from shop_in_dutch.game import (
 )
 from shop_in_dutch.state import GameState, GroceryItem, Phase, Price
 
-
 # --- Helpers ---
 
 

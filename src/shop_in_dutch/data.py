@@ -63,7 +63,7 @@ def load_categories(data_dir: Path = DATA_DIR) -> dict[str, list[GroceryItem]]:
 
 
 def load_display_names(data_dir: Path = DATA_DIR) -> dict[str, str]:
-    """Return {category_name: display_name} from each category JSON's display_name field."""
+    """Return {category_name: display_name} from each category JSON."""
     names: dict[str, str] = {}
     cat_dir = data_dir / "categories"
     for path in sorted(cat_dir.glob("*.json")):
