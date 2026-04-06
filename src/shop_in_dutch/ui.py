@@ -139,7 +139,7 @@ def draw_category_select(
 ) -> None:
     """Draw the category selection screen."""
     screen.clear()
-    screen.addstr(0, 2, "Dutch Shopping Game")
+    screen.addstr(0, 2, "Shop in Dutch")
     screen.addstr(2, 2, "Select categories (space to toggle, enter to start):")
     for i, cat in enumerate(categories):
         marker = "x" if cat in selected else " "
