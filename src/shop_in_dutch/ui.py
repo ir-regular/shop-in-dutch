@@ -58,8 +58,7 @@ def draw_shopping_list(
             if round.correct[item.english]:
                 status = "[✓]"
             else:
-                expected = item.dutch
-                status = f"[✗ → {expected}]"
+                status = "[✗]"
         elif i == current_idx:
             status = "[ ]"
         else:
@@ -79,12 +78,15 @@ def draw_price_list(
     round: Round,
     level: LevelConfig,
     reveal_dutch: bool = False,
+    highlight_attr: int = 0,
 ) -> None:
     """Draw the right panel showing the price list.
 
     On hint levels (level.hints=True), item names shown in Dutch.
     On no-hint levels, shown in English unless reveal_dutch=True.
+    When highlight_attr is set, shopping list items are drawn with that attr.
     """
+    shopping_items = set(round.shopping_list)
     row = 2
     screen.addstr(row, _RIGHT_COL, _box_top("Prices"))
     row += 1
@@ -96,7 +98,8 @@ def draw_price_list(
         price_str = _format_euro(price)
         dots = "." * max(1, _INNER - len(name) - len(price_str) - 2)
         content = f"{name} {dots} {price_str}"
-        screen.addstr(row, _RIGHT_COL, _box_row(content))
+        attr = highlight_attr if highlight_attr and item in shopping_items else 0
+        screen.addstr(row, _RIGHT_COL, _box_row(content), attr)
         row += 1
     # Pad remaining rows
     for _ in range(PRICE_LIST_SIZE - len(round.price_list)):

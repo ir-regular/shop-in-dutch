@@ -100,7 +100,8 @@ def _draw_game(
     assert state.current_round is not None
     draw_header(screen, state)
     draw_shopping_list(screen, state.current_round, current_idx)
-    draw_price_list(screen, state.current_round, level_config, reveal_dutch)
+    highlight = curses.A_BOLD if reveal_dutch else 0
+    draw_price_list(screen, state.current_round, level_config, reveal_dutch, highlight)
 
     running_total = Price(0, 0)
     for item in state.current_round.shopping_list:
