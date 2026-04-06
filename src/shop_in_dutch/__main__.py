@@ -10,7 +10,14 @@ from shop_in_dutch.data import (
     load_display_names,
     load_numbers,
 )
-from shop_in_dutch.game import check_cents, check_euros, generate_round, record_answer
+from shop_in_dutch.game import (
+    check_cents,
+    check_euros,
+    display_english,
+    expected_dutch,
+    generate_round,
+    record_answer,
+)
 from shop_in_dutch.screen import CursesScreen
 from shop_in_dutch.state import GameState, Phase, Price
 from shop_in_dutch.ui import (
@@ -105,11 +112,14 @@ def _draw_game(
         screen, state.current_round, level_config, translations_done, highlight
     )
 
-    running_total = Price(0, 0)
+    running_total_cents = 0
+    price_map = dict(state.current_round.price_list)
     for item in state.current_round.shopping_list:
         if state.current_round.correct.get(item.english):
-            price_map = dict(state.current_round.price_list)
-            running_total = running_total + price_map[item]
+            qty = state.current_round.quantities.get(item.english, 1)
+            unit = price_map[item]
+            running_total_cents += (unit.euros * 100 + unit.cents) * qty
+    running_total = Price(running_total_cents // 100, running_total_cents % 100)
     draw_running_total(screen, running_total)
     draw_input(screen, input_prompt, input_buf, feedback)
     draw_progress_and_advance(screen, state)
@@ -164,25 +174,28 @@ def run_game(stdscr: curses.window) -> None:
                 elif 32 <= key <= 126:
                     buf += chr(key)
 
-            correct = record_answer(state, item, buf)
+            qty = round_.quantities.get(item.english, 1)
+            use_qty = level_config.use_quantities
+            correct = record_answer(state, item, buf, qty, numbers if use_qty else None)
             round_.translations_given[item.english] = buf
             round_.correct[item.english] = correct
+            eng = display_english(item, qty) if use_qty else item.english
+            dutch = expected_dutch(item, qty, numbers) if use_qty else item.dutch
             if correct:
-                feedback = f'Correct! "{item.english}" is "{item.dutch}"'
+                feedback = f'Correct! "{eng}" is "{dutch}"'
             else:
-                feedback = f'Wrong — "{item.english}" is "{item.dutch}"'
+                feedback = f'Wrong — "{eng}" is "{dutch}"'
 
         round_.phase = Phase.TOTAL
         # Total is only the sum of correctly-translated items
         price_map = dict(round_.price_list)
-        total = sum(
-            (
-                price_map[item]
-                for item in round_.shopping_list
-                if round_.correct.get(item.english)
-            ),
-            start=Price(0, 0),
-        )
+        total_cents = 0
+        for item in round_.shopping_list:
+            if round_.correct.get(item.english):
+                qty = round_.quantities.get(item.english, 1)
+                unit = price_map[item]
+                total_cents += (unit.euros * 100 + unit.cents) * qty
+        total = Price(total_cents // 100, total_cents % 100)
 
         # Euro part — reveal Dutch names on the price list now
         buf = ""

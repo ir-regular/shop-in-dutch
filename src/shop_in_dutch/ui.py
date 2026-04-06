@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from shop_in_dutch.config import PRICE_LIST_SIZE, TRANSLATIONS_NEEDED, LevelConfig
+from shop_in_dutch.game import display_english
 from shop_in_dutch.screen import Screen
 from shop_in_dutch.state import GameState, Price, Round
 
@@ -63,7 +64,11 @@ def draw_shopping_list(
             status = "[ ]"
         else:
             status = "   "
-        content = f"{i + 1}. {item.english:<14} {status}"
+        if item.english in round.quantities:
+            name = display_english(item, round.quantities[item.english])
+        else:
+            name = item.english
+        content = f"{i + 1}. {name:<14} {status}"
         screen.addstr(row, _LEFT_COL, _box_row(content))
         row += 1
     # Pad remaining rows to match price list height

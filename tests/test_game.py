@@ -6,7 +6,10 @@ from shop_in_dutch.game import (
     check_cents,
     check_euros,
     check_total,
+    display_english,
+    expected_dutch,
     generate_round,
+    is_countable,
     record_answer,
 )
 from shop_in_dutch.state import GameState, GroceryItem, Phase, Price
@@ -24,6 +27,19 @@ def make_item(english: str, dutch: str) -> GroceryItem:
         unit_english_plural=None,
         unit_dutch=None,
         unit_dutch_plural=None,
+    )
+
+
+def make_uncountable(english: str, dutch: str) -> GroceryItem:
+    return GroceryItem(
+        english=english,
+        english_plural=english,
+        dutch=dutch,
+        dutch_plural=dutch,
+        unit_english="bottle",
+        unit_english_plural="bottles",
+        unit_dutch="fles",
+        unit_dutch_plural="flessen",
     )
 
 
@@ -362,3 +378,125 @@ def test_record_answer_adds_to_words_seen() -> None:
     item = make_item("apple", "appel")
     record_answer(state, item, "appel")
     assert "appel" in state.words_seen_at_level
+
+
+# --- is_countable ---
+
+
+def test_is_countable_true() -> None:
+    assert is_countable(make_item("apple", "appel")) is True
+
+
+def test_is_countable_false() -> None:
+    assert is_countable(make_uncountable("water", "water")) is False
+
+
+# --- display_english ---
+
+
+def test_display_english_countable_qty_1() -> None:
+    assert display_english(make_item("apple", "appel"), 1) == "1 apple"
+
+
+def test_display_english_countable_qty_plural() -> None:
+    assert display_english(make_item("apple", "appel"), 3) == "3 apples"
+
+
+def test_display_english_uncountable() -> None:
+    assert display_english(make_uncountable("water", "water"), 1) == "water"
+
+
+# --- expected_dutch ---
+
+
+def test_expected_dutch_countable_qty_1() -> None:
+    assert expected_dutch(make_item("apple", "appel"), 1, NUMBERS) == "één appel"
+
+
+def test_expected_dutch_countable_qty_plural() -> None:
+    assert expected_dutch(make_item("apple", "appel"), 3, NUMBERS) == "drie appels"
+
+
+def test_expected_dutch_uncountable() -> None:
+    assert expected_dutch(make_uncountable("water", "water"), 1, NUMBERS) == "water"
+
+
+# --- record_answer with quantities ---
+
+
+def test_record_answer_quantity_correct() -> None:
+    state = GameState(level=4)
+    item = make_item("apple", "appel")
+    result = record_answer(state, item, "twee appels", quantity=2, numbers=NUMBERS)
+    assert result is True
+
+
+def test_record_answer_quantity_wrong() -> None:
+    state = GameState(level=4)
+    item = make_item("apple", "appel")
+    result = record_answer(state, item, "appels", quantity=2, numbers=NUMBERS)
+    assert result is False
+
+
+def test_record_answer_quantity_1_countable() -> None:
+    state = GameState(level=4)
+    item = make_item("apple", "appel")
+    result = record_answer(state, item, "één appel", quantity=1, numbers=NUMBERS)
+    assert result is True
+
+
+def test_record_answer_uncountable_with_numbers() -> None:
+    state = GameState(level=4)
+    item = make_uncountable("water", "water")
+    result = record_answer(state, item, "water", quantity=1, numbers=NUMBERS)
+    assert result is True
+
+
+# --- generate_round with quantities ---
+
+
+def test_generate_round_quantities_level4() -> None:
+    level = LEVEL_CONFIGS[4]
+    r = generate_round(FRUIT, level, NUMBERS, random.Random(42))
+    assert r.quantities
+    for item in r.shopping_list:
+        assert item.english in r.quantities
+        assert 1 <= r.quantities[item.english] <= 10
+
+
+def test_generate_round_no_quantities_level1() -> None:
+    level = LEVEL_CONFIGS[1]
+    r = generate_round(FRUIT, level, NUMBERS, random.Random(42))
+    assert r.quantities == {}
+
+
+def test_generate_round_uncountable_gets_qty_1() -> None:
+    pool = [make_uncountable("water", "water")] + FRUIT[:14]
+    level = LEVEL_CONFIGS[4]
+    for seed in range(50):
+        r = generate_round(pool, level, NUMBERS, random.Random(seed))
+        if "water" in r.quantities:
+            assert r.quantities["water"] == 1
+
+
+def test_generate_round_total_respects_quantities() -> None:
+    level = LEVEL_CONFIGS[4]
+    for seed in range(100):
+        r = generate_round(FRUIT, level, NUMBERS, random.Random(seed))
+        price_map = dict(r.price_list)
+        expected_cents = 0
+        for item in r.shopping_list:
+            qty = r.quantities.get(item.english, 1)
+            unit = price_map[item]
+            expected_cents += (unit.euros * 100 + unit.cents) * qty
+        expected = Price(expected_cents // 100, expected_cents % 100)
+        assert r.total_price == expected, f"seed {seed}: {r.total_price} != {expected}"
+
+
+def test_generate_round_total_within_max_with_quantities() -> None:
+    level = LEVEL_CONFIGS[4]
+    for seed in range(100):
+        r = generate_round(FRUIT, level, NUMBERS, random.Random(seed))
+        assert r.total_price <= level.max_total, (
+            f"seed {seed}: total {r.total_price} > max {level.max_total}"
+        )

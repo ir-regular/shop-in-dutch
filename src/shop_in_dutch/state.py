@@ -40,6 +40,7 @@ class Round:
     correct: dict[str, bool]
     total_price: Price
     phase: Phase
+    quantities: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass
