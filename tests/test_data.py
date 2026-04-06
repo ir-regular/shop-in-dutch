@@ -10,7 +10,7 @@ from shop_in_dutch.data import (
 from shop_in_dutch.state import Price
 
 # Use the bundled data directory for integration-style tests
-DATA_DIR = Path(__file__).parent.parent / "src" / "shop_in_dutch" / "data"
+DATA_DIR = Path(__file__).parent.parent / "data"
 
 
 # --- normalise ---

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from shop_in_dutch.state import GroceryItem, Price
 
-DATA_DIR = Path(__file__).parent / "data"
+DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 
 
 def normalise(text: str) -> str:
