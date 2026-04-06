@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from shop_in_dutch.config import PRICE_LIST_SIZE, TRANSLATIONS_NEEDED, LevelConfig
-from shop_in_dutch.game import display_english
+from shop_in_dutch.game import display_english, is_countable
 from shop_in_dutch.screen import Screen
 from shop_in_dutch.state import GameState, Price, Round
 
@@ -95,9 +95,13 @@ def draw_price_list(
     row = 2
     screen.addstr(row, _RIGHT_COL, _box_top("Prices"))
     row += 1
+    use_plurals = level.use_quantities and (level.hints or reveal_dutch)
     for item, price in round.price_list:
         if level.hints or reveal_dutch:
-            name = item.dutch
+            if use_plurals and is_countable(item):
+                name = item.dutch_plural
+            else:
+                name = item.dutch
         else:
             name = item.english
         price_str = _format_euro(price)

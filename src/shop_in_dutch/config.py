@@ -47,7 +47,7 @@ LEVEL_CONFIGS: dict[int, LevelConfig] = {
     ),
     4: LevelConfig(
         items=4,
-        hints=False,
+        hints=True,
         min_price=Price(1, 0),
         max_price=Price(10, 0),
         max_total=Price(20, 0),

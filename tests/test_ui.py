@@ -34,6 +34,16 @@ MILK = make_item("milk", "melk")
 BUTTER = make_item("butter", "boter")
 RICE = make_item("rice", "rijst")
 EGG = make_item("egg", "ei")
+WATER = GroceryItem(
+    english="water",
+    english_plural="water",
+    dutch="water",
+    dutch_plural="waters",
+    unit_english="bottle",
+    unit_english_plural="bottles",
+    unit_dutch="fles",
+    unit_dutch_plural="flessen",
+)
 
 PRICE_LIST = [
     (MILK, Price(2, 0)),
@@ -125,6 +135,22 @@ def test_draw_no_advance_prompt_when_unavailable(snapshot: SnapshotAssertion) ->
     screen = FakeScreen(24, 80)
     state = GameState(level=1, advance_available=False)
     draw_progress_and_advance(screen, state)
+    assert screen.render() == snapshot
+
+
+def test_draw_shopping_list_with_quantities(snapshot: SnapshotAssertion) -> None:
+    screen = FakeScreen(24, 80)
+    r = make_round(shopping=[APPLE, WATER, BREAD])
+    r.quantities = {"apple": 3, "water": 1, "bread": 2}
+    draw_shopping_list(screen, r, current_idx=0)
+    assert screen.render() == snapshot
+
+
+def test_draw_price_list_with_plurals(snapshot: SnapshotAssertion) -> None:
+    screen = FakeScreen(24, 80)
+    r = make_round(shopping=[APPLE, WATER, BREAD])
+    r.quantities = {"apple": 3, "water": 1, "bread": 2}
+    draw_price_list(screen, r, LEVEL_CONFIGS[4])
     assert screen.render() == snapshot
 
 
