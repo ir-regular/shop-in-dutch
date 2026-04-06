@@ -92,7 +92,7 @@ def _draw_game(
     current_idx: int,
     input_prompt: str,
     input_buf: str,
-    reveal_dutch: bool,
+    translations_done: bool,
     feedback: str = "",
 ) -> None:
     screen.clear()
@@ -100,8 +100,10 @@ def _draw_game(
     assert state.current_round is not None
     draw_header(screen, state)
     draw_shopping_list(screen, state.current_round, current_idx)
-    highlight = curses.A_BOLD if reveal_dutch else 0
-    draw_price_list(screen, state.current_round, level_config, reveal_dutch, highlight)
+    highlight = curses.A_BOLD if translations_done else 0
+    draw_price_list(
+        screen, state.current_round, level_config, translations_done, highlight
+    )
 
     running_total = Price(0, 0)
     for item in state.current_round.shopping_list:
