@@ -106,7 +106,7 @@ def _draw_game(
     level_config = LEVEL_CONFIGS[state.level]
     assert state.current_round is not None
     draw_header(screen, state)
-    draw_shopping_list(screen, state.current_round, current_idx)
+    draw_shopping_list(screen, state.current_round, current_idx, level_config.use_units)
     highlight = curses.A_BOLD if translations_done else 0
     draw_price_list(
         screen, state.current_round, level_config, translations_done, highlight
@@ -176,11 +176,16 @@ def run_game(stdscr: curses.window) -> None:
 
             qty = round_.quantities.get(item.english, 1)
             use_qty = level_config.use_quantities
-            correct = record_answer(state, item, buf, qty, numbers if use_qty else None)
+            use_units = level_config.use_units
+            correct = record_answer(
+                state, item, buf, qty, numbers if use_qty else None, use_units
+            )
             round_.translations_given[item.english] = buf
             round_.correct[item.english] = correct
-            eng = display_english(item, qty) if use_qty else item.english
-            dutch = expected_dutch(item, qty, numbers) if use_qty else item.dutch
+            eng = display_english(item, qty, use_units) if use_qty else item.english
+            dutch = (
+                expected_dutch(item, qty, numbers, use_units) if use_qty else item.dutch
+            )
             if correct:
                 feedback = f'Correct! "{eng}" is "{dutch}"'
             else:

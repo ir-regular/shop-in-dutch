@@ -406,6 +406,32 @@ def test_display_english_uncountable() -> None:
     assert display_english(make_uncountable("water", "water"), 1) == "water"
 
 
+def test_display_english_unit_countable() -> None:
+    item = GroceryItem(
+        english="apple",
+        english_plural="apples",
+        dutch="appel",
+        dutch_plural="appels",
+        unit_english="bag",
+        unit_english_plural="bags",
+        unit_dutch="zak",
+        unit_dutch_plural="zakken",
+    )
+    assert display_english(item, 2, use_units=True) == "2 bags of apples"
+    assert display_english(item, 1, use_units=True) == "1 bag of apples"
+
+
+def test_display_english_unit_uncountable() -> None:
+    item = make_uncountable("water", "water")
+    assert display_english(item, 2, use_units=True) == "2 bottles of water"
+    assert display_english(item, 1, use_units=True) == "1 bottle of water"
+
+
+def test_display_english_unit_fallback_no_unit_data() -> None:
+    item = make_item("apple", "appel")
+    assert display_english(item, 2, use_units=True) == "2 apples"
+
+
 # --- expected_dutch ---
 
 
@@ -419,6 +445,32 @@ def test_expected_dutch_countable_qty_plural() -> None:
 
 def test_expected_dutch_uncountable() -> None:
     assert expected_dutch(make_uncountable("water", "water"), 1, NUMBERS) == "water"
+
+
+def test_expected_dutch_unit_countable() -> None:
+    item = GroceryItem(
+        english="apple",
+        english_plural="apples",
+        dutch="appel",
+        dutch_plural="appels",
+        unit_english="bag",
+        unit_english_plural="bags",
+        unit_dutch="zak",
+        unit_dutch_plural="zakken",
+    )
+    assert expected_dutch(item, 2, NUMBERS, use_units=True) == "twee zakken appels"
+    assert expected_dutch(item, 1, NUMBERS, use_units=True) == "één zak appels"
+
+
+def test_expected_dutch_unit_uncountable() -> None:
+    item = make_uncountable("water", "water")
+    assert expected_dutch(item, 2, NUMBERS, use_units=True) == "twee flessen water"
+    assert expected_dutch(item, 1, NUMBERS, use_units=True) == "één fles water"
+
+
+def test_expected_dutch_unit_fallback_no_unit_data() -> None:
+    item = make_item("apple", "appel")
+    assert expected_dutch(item, 2, NUMBERS, use_units=True) == "twee appels"
 
 
 # --- record_answer with quantities ---

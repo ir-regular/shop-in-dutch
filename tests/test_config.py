@@ -23,17 +23,17 @@ def test_can_advance_above_threshold() -> None:
 
 
 def test_cannot_advance_at_max_level() -> None:
-    state = GameState(level=5, correct_at_level=999)
+    state = GameState(level=6, correct_at_level=999)
     assert can_advance(state) is False
 
 
 def test_translations_needed_has_all_levels() -> None:
-    assert set(TRANSLATIONS_NEEDED.keys()) == {1, 2, 3, 4, 5}
-    assert TRANSLATIONS_NEEDED[5] is None
+    assert set(TRANSLATIONS_NEEDED.keys()) == {1, 2, 3, 4, 5, 6}
+    assert TRANSLATIONS_NEEDED[6] is None
 
 
 def test_level_configs_has_all_levels() -> None:
-    assert set(LEVEL_CONFIGS.keys()) == {1, 2, 3, 4, 5}
+    assert set(LEVEL_CONFIGS.keys()) == {1, 2, 3, 4, 5, 6}
 
 
 def test_level_1_has_hints() -> None:
@@ -46,6 +46,18 @@ def test_level_2_has_hints() -> None:
 
 def test_level_3_no_hints() -> None:
     assert LEVEL_CONFIGS[3].hints is False
+
+
+def test_level_4_has_hints() -> None:
+    assert LEVEL_CONFIGS[4].hints is True
+
+
+def test_level_5_has_hints() -> None:
+    assert LEVEL_CONFIGS[5].hints is True
+
+
+def test_level_6_no_hints() -> None:
+    assert LEVEL_CONFIGS[6].hints is False
 
 
 def test_price_list_size_is_positive() -> None:

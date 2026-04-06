@@ -33,13 +33,31 @@ def check_cents(given: str, cents: int, numbers: dict[int, str]) -> bool:
     return normalise(given) == normalise(numbers[cents])
 
 
-def expected_dutch(item: GroceryItem, quantity: int, numbers: dict[int, str]) -> str:
+def expected_dutch(
+    item: GroceryItem,
+    quantity: int,
+    numbers: dict[int, str],
+    use_units: bool = False,
+) -> str:
     """Build the expected Dutch translation for an item with quantity.
 
-    qty 1 countable: "één appel"
-    qty 2+ countable: "twee appels"
-    uncountable: "water" (quantity ignored)
+    Without units:
+        qty 1 countable: "één appel"
+        qty 2+ countable: "twee appels"
+        uncountable: "water"
+
+    With units (when item has unit data):
+        qty 1: "één fles water" / "één zak appels"
+        qty 2+: "twee flessen water" / "twee zakken appels"
+        Falls back to without-units behaviour if no unit data.
     """
+    if use_units and item.unit_dutch is not None:
+        if quantity == 1:
+            unit = item.unit_dutch
+        else:
+            unit = item.unit_dutch_plural
+        noun = item.dutch_plural if is_countable(item) else item.dutch
+        return f"{numbers[quantity]} {unit} {noun}"
     if not is_countable(item):
         return item.dutch
     if quantity == 1:
@@ -47,13 +65,26 @@ def expected_dutch(item: GroceryItem, quantity: int, numbers: dict[int, str]) ->
     return f"{numbers[quantity]} {item.dutch_plural}"
 
 
-def display_english(item: GroceryItem, quantity: int) -> str:
+def display_english(item: GroceryItem, quantity: int, use_units: bool = False) -> str:
     """Build the English display string for a shopping list item.
 
-    qty 1 countable: "1 apple"
-    qty 2+ countable: "2 apples"
-    uncountable: "water" (quantity ignored)
+    Without units:
+        qty 1 countable: "1 apple"
+        qty 2+ countable: "2 apples"
+        uncountable: "water"
+
+    With units (when item has unit data):
+        qty 1: "1 bottle of water" / "1 bag of apples"
+        qty 2+: "2 bottles of water" / "2 bags of apples"
+        Falls back to without-units behaviour if no unit data.
     """
+    if use_units and item.unit_english is not None:
+        if quantity == 1:
+            unit = item.unit_english
+        else:
+            unit = item.unit_english_plural
+        noun = item.english_plural if is_countable(item) else item.english
+        return f"{quantity} {unit} of {noun}"
     if not is_countable(item):
         return item.english
     if quantity == 1:
@@ -169,15 +200,17 @@ def record_answer(
     given: str,
     quantity: int = 1,
     numbers: dict[int, str] | None = None,
+    use_units: bool = False,
 ) -> bool:
     """Check the answer, update GameState, return whether it was correct.
 
     When numbers is provided (levels with quantities), the expected answer
     includes the number word (e.g. "twee appels"). For uncountable items,
     expected_dutch returns the bare noun regardless of quantity.
+    When use_units is True, unit phrases are expected (e.g. "twee flessen water").
     """
     if numbers is not None:
-        expected = expected_dutch(item, quantity, numbers)
+        expected = expected_dutch(item, quantity, numbers, use_units)
     else:
         expected = item.dutch
     correct = check_answer(given, expected)

@@ -49,6 +49,7 @@ def draw_shopping_list(
     screen: Screen,
     round: Round,
     current_idx: int,
+    use_units: bool = False,
 ) -> None:
     """Draw the left panel showing shopping list items and their status."""
     row = 2
@@ -65,7 +66,8 @@ def draw_shopping_list(
         else:
             status = "   "
         if item.english in round.quantities:
-            name = display_english(item, round.quantities[item.english])
+            qty = round.quantities[item.english]
+            name = display_english(item, qty, use_units)
         else:
             name = item.english
         content = f"{i + 1}. {name:<14} {status}"
@@ -95,15 +97,22 @@ def draw_price_list(
     row = 2
     screen.addstr(row, _RIGHT_COL, _box_top("Prices"))
     row += 1
-    use_plurals = level.use_quantities and (level.hints or reveal_dutch)
+    show_dutch = level.hints or reveal_dutch
+    use_plurals = level.use_quantities and show_dutch
     for item, price in round.price_list:
-        if level.hints or reveal_dutch:
+        if show_dutch:
             if use_plurals and is_countable(item):
                 name = item.dutch_plural
             else:
                 name = item.dutch
         else:
             name = item.english
+        # Append unit hint for levels with units
+        if level.use_units and item.unit_dutch is not None:
+            if show_dutch:
+                name = f"{name} ({item.unit_dutch})"
+            else:
+                name = f"{name} ({item.unit_english})"
         price_str = _format_euro(price)
         dots = "." * max(1, _INNER - len(name) - len(price_str) - 2)
         content = f"{name} {dots} {price_str}"

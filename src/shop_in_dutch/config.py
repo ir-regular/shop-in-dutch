@@ -57,6 +57,16 @@ LEVEL_CONFIGS: dict[int, LevelConfig] = {
     ),
     5: LevelConfig(
         items=5,
+        hints=True,
+        min_price=Price(1, 0),
+        max_price=Price(10, 0),
+        max_total=Price(50, 0),
+        use_quantities=True,
+        use_units=True,
+        cents_step=10,
+    ),
+    6: LevelConfig(
+        items=5,
         hints=False,
         min_price=Price(1, 0),
         max_price=Price(10, 0),
@@ -72,7 +82,8 @@ TRANSLATIONS_NEEDED: dict[int, int | None] = {
     2: 20,
     3: 20,
     4: 20,
-    5: None,
+    5: 20,
+    6: None,
 }
 
 
