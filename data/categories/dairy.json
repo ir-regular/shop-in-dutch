@@ -8,15 +8,14 @@
     {"english": "soy milk", "english_plural": "soy milk", "dutch": "sojamelk", "dutch_plural": "sojamelk", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
     {"english": "oat milk", "english_plural": "oat milk", "dutch": "havermelk", "dutch_plural": "havermelk", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
     {"english": "almond milk", "english_plural": "almond milk", "dutch": "amandelmelk", "dutch_plural": "amandelmelk", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
-    {"english": "milk", "english_plural": "milk", "dutch": "melk", "dutch_plural": "melk", "unit_english": "bottle", "unit_english_plural": "bottles", "unit_dutch": "fles", "unit_dutch_plural": "flessen"},
-    {"english": "cheese", "english_plural": "cheese", "dutch": "kaas", "dutch_plural": "kaas", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "cheese", "english_plural": "cheese", "dutch": "kaas", "dutch_plural": "kaas", "unit_english": "piece", "unit_english_plural": "pieces", "unit_dutch": "stuk", "unit_dutch_plural": "stukken"},
     {"english": "butter", "english_plural": "butter", "dutch": "boter", "dutch_plural": "boter", "unit_english": "pack", "unit_english_plural": "packs", "unit_dutch": "pak", "unit_dutch_plural": "pakken"},
     {"english": "yoghurt", "english_plural": "yoghurt", "dutch": "yoghurt", "dutch_plural": "yoghurt", "unit_english": "pot", "unit_english_plural": "pots", "unit_dutch": "pot", "unit_dutch_plural": "potten"},
-    {"english": "cream", "english_plural": "cream", "dutch": "room", "dutch_plural": "room", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
+    {"english": "cream", "english_plural": "cream", "dutch": "room", "dutch_plural": "room", "unit_english": "cup", "unit_english_plural": "cups", "unit_dutch": "bekertje", "unit_dutch_plural": "bekertjes"},
     {"english": "egg", "english_plural": "eggs", "dutch": "ei", "dutch_plural": "eieren", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
-    {"english": "whipped cream", "english_plural": "whipped cream", "dutch": "slagroom", "dutch_plural": "slagroom", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
-    {"english": "quark cheese", "english_plural": "quark cheese", "dutch": "kwark", "dutch_plural": "kwark", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
-    {"english": "ice cream", "english_plural": "ice cream", "dutch": "ijs", "dutch_plural": "ijs", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null},
-    {"english": "custard", "english_plural": "custard", "dutch": "vla", "dutch_plural": "vla", "unit_english": null, "unit_english_plural": null, "unit_dutch": null, "unit_dutch_plural": null}
+    {"english": "whipped cream", "english_plural": "whipped cream", "dutch": "slagroom", "dutch_plural": "slagroom", "unit_english": "can", "unit_english_plural": "cans", "unit_dutch": "spuitbus", "unit_dutch_plural": "spuitbussen"},
+    {"english": "quark cheese", "english_plural": "quark cheese", "dutch": "kwark", "dutch_plural": "kwark", "unit_english": "tub", "unit_english_plural": "tubs", "unit_dutch": "bakje", "unit_dutch_plural": "bakjes"},
+    {"english": "ice cream", "english_plural": "ice cream", "dutch": "ijs", "dutch_plural": "ijs", "unit_english": "tub", "unit_english_plural": "tubs", "unit_dutch": "bak", "unit_dutch_plural": "bakken"},
+    {"english": "custard", "english_plural": "custard", "dutch": "vla", "dutch_plural": "vla", "unit_english": "pack", "unit_english_plural": "packs", "unit_dutch": "pak", "unit_dutch_plural": "pakken"}
   ]
 }
