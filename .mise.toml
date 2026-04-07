@@ -18,5 +18,8 @@ run = "uv run --frozen --offline pytest"
 [tasks.game]
 run = "uv run --frozen --offline python -m shop_in_dutch"
 
+[tasks.validate]
+run = "uv run --frozen --offline python scripts/validate_categories.py"
+
 [tasks.check]
-depends = ["lint", "typecheck", "test"]
+depends = ["lint", "typecheck", "test", "validate"]
